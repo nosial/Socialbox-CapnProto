@@ -1,7 +1,7 @@
 @0x8af5fa84f4523791;
 
+# The type of an account log entry.
 enum AccountLogEntryType {
-  # The type of an account log entry.
   genesis @0;
   sessionAdd @1;
   sessionRevoke @2;
@@ -9,8 +9,8 @@ enum AccountLogEntryType {
   accountKeyRotate @4;
 }
 
+# Where a session of an account stands.
 enum SessionStatus {
-  # Where a session of an account stands.
   active @0;
   revoked @1;
   expired @2;
