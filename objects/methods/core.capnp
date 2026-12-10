@@ -1,0 +1,653 @@
+@0xe431ffaec7081e6a;
+
+using Core = import "/core.capnp";
+using Error = Core.Error;
+using Enums = import "/enums.capnp";
+using Objects = import "/objects.capnp";
+using Accounts = import "/objects/accounts.capnp";
+using Contacts = import "/objects/contacts.capnp";
+using Files = import "/objects/files.capnp";
+using Server = import "/objects/server.capnp";
+using Spaces = import "/objects/spaces.capnp";
+using Sync = import "/objects/sync.capnp";
+using Transparency = import "/objects/transparency.capnp";
+using Updates = import "/objects/updates.capnp";
+using Cryptography = import "/objects/cryptography.capnp";
+
+struct AcceptCommunityGuidelinesParameters {
+}
+
+struct AcceptCommunityGuidelinesResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct AcceptPrivacyPolicyParameters {
+}
+
+struct AcceptPrivacyPolicyResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct AcceptTermsOfServiceParameters {
+}
+
+struct AcceptTermsOfServiceResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct AppendAccountLogParameters {
+  entries @0 :List(Accounts.AccountLogEntry);
+  boxes @1 :List(Sync.KeyBox);
+  link @2 :Sync.RootLink;
+}
+
+struct AppendAccountLogResults {
+  result @0 :Accounts.AccountLogHead;
+  error @1 :Error;
+}
+
+struct BlocksListParameters {
+  after @0 :Int64;
+  hasAfter @1 :Bool;
+  limit @2 :Int32;
+  hasLimit @3 :Bool;
+}
+
+struct BlocksListResults {
+  result @0 :Contacts.RelationshipPage;
+  error @1 :Error;
+}
+
+struct BlocksPutParameters {
+  entry @0 :Contacts.RelationshipEntry;
+}
+
+struct BlocksPutResults {
+  result @0 :Contacts.RelationshipHead;
+  error @1 :Error;
+}
+
+struct CloseSessionParameters {
+}
+
+struct CloseSessionResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct GetAccountLogParameters {
+  peer @0 :Text;
+  after @1 :Int64;
+  hasAfter @2 :Bool;
+}
+
+struct GetAccountLogResults {
+  result @0 :List(Accounts.AccountLogEntry);
+  error @1 :Error;
+}
+
+struct GetAllowedMethodsParameters {
+}
+
+struct GetAllowedMethodsResults {
+  result @0 :List(ResultEntry);
+  error @1 :Error;
+
+  struct ResultEntry {
+    # The methods of one function set the session may call.
+
+    key @0 :Text;
+    value @1 :List(Text);
+  }
+}
+
+struct GetCommunityGuidelinesParameters {
+}
+
+struct GetCommunityGuidelinesResults {
+  result @0 :Server.ServerDocument;
+  error @1 :Error;
+}
+
+struct GetPrivacyPolicyParameters {
+}
+
+struct GetPrivacyPolicyResults {
+  result @0 :Server.ServerDocument;
+  error @1 :Error;
+}
+
+struct GetSelfParameters {
+}
+
+struct GetSelfResults {
+  result @0 :Objects.Peer;
+  error @1 :Error;
+}
+
+struct GetServerInfoParameters {
+}
+
+struct GetServerInfoResults {
+  result @0 :Server.ServerInfo;
+  error @1 :Error;
+}
+
+struct GetSessionStateParameters {
+}
+
+struct GetSessionStateResults {
+  result @0 :Objects.SessionInfo;
+  error @1 :Error;
+}
+
+struct GetStandingParameters {
+  peer @0 :Text;
+  sessionKey @1 :Cryptography.TypedKey;
+}
+
+struct GetStandingResults {
+  result @0 :Objects.Standing;
+  error @1 :Error;
+}
+
+struct GetTermsOfServiceParameters {
+}
+
+struct GetTermsOfServiceResults {
+  result @0 :Server.ServerDocument;
+  error @1 :Error;
+}
+
+struct GetUsageParameters {
+}
+
+struct GetUsageResults {
+  result @0 :List(Objects.UsageEntry);
+  error @1 :Error;
+}
+
+struct GrantsListParameters {
+  after @0 :Int64;
+  hasAfter @1 :Bool;
+  limit @2 :Int32;
+  hasLimit @3 :Bool;
+}
+
+struct GrantsListResults {
+  result @0 :Contacts.RelationshipPage;
+  error @1 :Error;
+}
+
+struct GrantsRevokeParameters {
+  entry @0 :Contacts.RelationshipEntry;
+}
+
+struct GrantsRevokeResults {
+  result @0 :Contacts.RelationshipHead;
+  error @1 :Error;
+}
+
+struct NotificationsListMutedParameters {
+  threadUuids @0 :List(Core.Uuid);
+}
+
+struct NotificationsListMutedResults {
+  result @0 :List(Core.Uuid);
+  error @1 :Error;
+}
+
+struct NotificationsMuteParameters {
+  threadUuids @0 :List(Core.Uuid);
+  muted @1 :Bool;
+}
+
+struct NotificationsMuteResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct PingParameters {
+}
+
+struct PingResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct RelationshipsCheckParameters {
+  grant @0 :Contacts.TrustGrant;
+}
+
+struct RelationshipsCheckResults {
+  result @0 :Contacts.GrantCheck;
+  error @1 :Error;
+}
+
+struct RequestCleanupParameters {
+  scopes @0 :List(Enums.CleanupScope);
+}
+
+struct RequestCleanupResults {
+  result @0 :Objects.CleanupResult;
+  error @1 :Error;
+}
+
+struct ResolvePeerParameters {
+  peer @0 :Text;
+}
+
+struct ResolvePeerResults {
+  result @0 :Objects.Peer;
+  error @1 :Error;
+}
+
+struct ResolvePeersParameters {
+  peers @0 :List(Text);
+}
+
+struct ResolvePeersResults {
+  result @0 :List(Objects.Peer);
+  error @1 :Error;
+}
+
+struct SettingsAddInformationFieldParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+  value @2 :Text;
+  privacy @3 :Enums.PrivacyState;
+  hasPrivacy @4 :Bool;
+}
+
+struct SettingsAddInformationFieldResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsDeleteInformationFieldParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+}
+
+struct SettingsDeleteInformationFieldResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsDeleteOtpParameters {
+  code @0 :Text;
+  password @1 :Text;
+}
+
+struct SettingsDeleteOtpResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsDeletePasswordParameters {
+  password @0 :Text;
+}
+
+struct SettingsDeletePasswordResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsDeletePictureParameters {
+}
+
+struct SettingsDeletePictureResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsGetInformationFieldParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+}
+
+struct SettingsGetInformationFieldResults {
+  result @0 :Objects.InformationField;
+  error @1 :Error;
+}
+
+struct SettingsInformationFieldExistsParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+}
+
+struct SettingsInformationFieldExistsResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsListInformationFieldsParameters {
+}
+
+struct SettingsListInformationFieldsResults {
+  result @0 :List(Objects.InformationField);
+  error @1 :Error;
+}
+
+struct SettingsListSessionsParameters {
+}
+
+struct SettingsListSessionsResults {
+  result @0 :List(Accounts.AccountSession);
+  error @1 :Error;
+}
+
+struct SettingsSetOtpParameters {
+  password @0 :Text;
+}
+
+struct SettingsSetOtpResults {
+  result @0 :Text;
+  error @1 :Error;
+}
+
+struct SettingsSetPasswordParameters {
+  password @0 :Text;
+}
+
+struct SettingsSetPasswordResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsSetPictureParameters {
+  picture @0 :Files.FileReference;
+}
+
+struct SettingsSetPictureResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsUpdateInformationFieldParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+  value @2 :Text;
+}
+
+struct SettingsUpdateInformationFieldResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsUpdateInformationPrivacyParameters {
+  field @0 :Enums.InformationFieldName;
+  hasField @1 :Bool;
+  privacy @2 :Enums.PrivacyState;
+  hasPrivacy @3 :Bool;
+}
+
+struct SettingsUpdateInformationPrivacyResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsUpdatePasswordParameters {
+  password @0 :Text;
+  existingPassword @1 :Text;
+}
+
+struct SettingsUpdatePasswordResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesCreateParameters {
+  space @0 :Text;
+  nonce @1 :Data;
+  accessKey @2 :Cryptography.TypedKey;
+  adminKey @3 :Cryptography.TypedKey;
+  ownerKey @4 :Cryptography.TypedKey;
+  proof @5 :Spaces.SpaceProof;
+}
+
+struct SpacesCreateResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesDeleteParameters {
+  space @0 :Text;
+  proof @1 :Spaces.SpaceProof;
+}
+
+struct SpacesDeleteResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesDeleteRecordsParameters {
+  space @0 :Text;
+  recordUuids @1 :List(Core.Uuid);
+  proof @2 :Spaces.SpaceProof;
+}
+
+struct SpacesDeleteRecordsResults {
+  result @0 :Int32;
+  error @1 :Error;
+}
+
+struct SpacesGetRecordsParameters {
+  space @0 :Text;
+  after @1 :Int64;
+  hasAfter @2 :Bool;
+  limit @3 :Int32;
+  hasLimit @4 :Bool;
+  proof @5 :Spaces.SpaceProof;
+}
+
+struct SpacesGetRecordsResults {
+  result @0 :Objects.CursorPageOfSealedRecord;
+  error @1 :Error;
+}
+
+struct SpacesGetUsageParameters {
+  space @0 :Text;
+  proof @1 :Spaces.SpaceProof;
+}
+
+struct SpacesGetUsageResults {
+  result @0 :Objects.UsageEntry;
+  error @1 :Error;
+}
+
+struct SpacesPutRecordsParameters {
+  space @0 :Text;
+  records @1 :List(Spaces.SealedRecord);
+  proof @2 :Spaces.SpaceProof;
+}
+
+struct SpacesPutRecordsResults {
+  result @0 :List(Spaces.SealedRecord);
+  error @1 :Error;
+}
+
+struct SpacesRekeyParameters {
+  space @0 :Text;
+  epoch @1 :Int64;
+  accessKey @2 :Cryptography.TypedKey;
+  adminKey @3 :Cryptography.TypedKey;
+  proof @4 :Spaces.SpaceProof;
+}
+
+struct SpacesRekeyResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesSetOwnerKeyParameters {
+  space @0 :Text;
+  ownerKey @1 :Cryptography.TypedKey;
+  proof @2 :Spaces.SpaceProof;
+}
+
+struct SpacesSetOwnerKeyResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesSetPolicyParameters {
+  space @0 :Text;
+  cleanup @1 :Int64;
+  pictureUuid @2 :Core.Uuid;
+  proof @3 :Spaces.SpaceProof;
+}
+
+struct SpacesSetPolicyResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SyncGetKeyBoxParameters {
+  account @0 :Bool;
+  hasAccount @1 :Bool;
+}
+
+struct SyncGetKeyBoxResults {
+  result @0 :Sync.KeyBox;
+  error @1 :Error;
+}
+
+struct SyncGetParameters {
+  recordIds @0 :List(Data);
+}
+
+struct SyncGetResults {
+  result @0 :List(Sync.SyncRecord);
+  error @1 :Error;
+}
+
+struct SyncListParameters {
+  after @0 :Int64;
+  hasAfter @1 :Bool;
+  limit @2 :Int32;
+  hasLimit @3 :Bool;
+}
+
+struct SyncListResults {
+  result @0 :Objects.CursorPageOfSyncRecord;
+  error @1 :Error;
+}
+
+struct SyncPutParameters {
+  writes @0 :List(Sync.SyncWrite);
+}
+
+struct SyncPutResults {
+  result @0 :List(Sync.SyncChange);
+  error @1 :Error;
+}
+
+struct TransparencyGetConsistencyParameters {
+  from @0 :Int64;
+  hasFrom @1 :Bool;
+  to @2 :Int64;
+  hasTo @3 :Bool;
+}
+
+struct TransparencyGetConsistencyResults {
+  result @0 :List(Data);
+  error @1 :Error;
+}
+
+struct TransparencyGetProofParameters {
+  peer @0 :Text;
+  knownSize @1 :Int64;
+  hasKnownSize @2 :Bool;
+}
+
+struct TransparencyGetProofResults {
+  result @0 :Transparency.TransparencyProof;
+  error @1 :Error;
+}
+
+struct UpdatesPollParameters {
+  streams @0 :List(Updates.UpdateCursor);
+  types @1 :List(Text);
+  limit @2 :Int32;
+  hasLimit @3 :Bool;
+}
+
+struct UpdatesPollResults {
+  result @0 :Updates.UpdateBatch;
+  error @1 :Error;
+}
+
+struct UpdatesSetParameters {
+  streams @0 :List(Text);
+  types @1 :List(Text);
+}
+
+struct UpdatesSetResults {
+  result @0 :Updates.UpdateSelection;
+  error @1 :Error;
+}
+
+struct UpdatesSubscribeParameters {
+  listener @0 :AnyPointer;
+  streams @1 :List(Updates.UpdateCursor);
+  types @2 :List(Text);
+}
+
+struct UpdatesSubscribeResults {
+  result @0 :Updates.UpdateBatch;
+  error @1 :Error;
+}
+
+struct UpdatesUnsubscribeParameters {
+  streams @0 :List(Text);
+}
+
+struct UpdatesUnsubscribeResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct VerificationOtpAuthenticationParameters {
+  code @0 :Text;
+}
+
+struct VerificationOtpAuthenticationResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct VerificationPasswordAuthenticationParameters {
+  password @0 :Text;
+}
+
+struct VerificationPasswordAuthenticationResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct VerificationProofOfWorkParameters {
+  solution @0 :Int64;
+}
+
+struct VerificationProofOfWorkResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct VerifySignatureParameters {
+  peer @0 :Text;
+  sessionKey @1 :Cryptography.TypedKey;
+  signature @2 :Data;
+  sha256 @3 :Data;
+  time @4 :Int64;
+  hasTime @5 :Bool;
+}
+
+struct VerifySignatureResults {
+  result @0 :Objects.SignatureVerification;
+  error @1 :Error;
+}
