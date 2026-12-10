@@ -14,37 +14,37 @@ using Transparency = import "/objects/transparency.capnp";
 using Updates = import "/objects/updates.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
 
-struct AcceptCommunityGuidelinesParameters {
+struct DocumentsAcceptCommunityGuidelinesParameters {
 }
 
-struct AcceptCommunityGuidelinesResults {
+struct DocumentsAcceptCommunityGuidelinesResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct AcceptPrivacyPolicyParameters {
+struct DocumentsAcceptPrivacyPolicyParameters {
 }
 
-struct AcceptPrivacyPolicyResults {
+struct DocumentsAcceptPrivacyPolicyResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct AcceptTermsOfServiceParameters {
+struct DocumentsAcceptTermsOfServiceParameters {
 }
 
-struct AcceptTermsOfServiceResults {
+struct DocumentsAcceptTermsOfServiceResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct AppendAccountLogParameters {
+struct AccountsAppendLogParameters {
   entries @0 :List(Accounts.AccountLogEntry);
   boxes @1 :List(Sync.KeyBox);
   link @2 :Sync.RootLink;
 }
 
-struct AppendAccountLogResults {
+struct AccountsAppendLogResults {
   result @0 :Accounts.AccountLogHead;
   error @1 :Error;
 }
@@ -70,29 +70,29 @@ struct BlocksPutResults {
   error @1 :Error;
 }
 
-struct CloseSessionParameters {
+struct SessionsCloseParameters {
 }
 
-struct CloseSessionResults {
+struct SessionsCloseResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct GetAccountLogParameters {
+struct AccountsGetLogParameters {
   peer @0 :Text;
   after @1 :Int64;
   hasAfter @2 :Bool;
 }
 
-struct GetAccountLogResults {
+struct AccountsGetLogResults {
   result @0 :List(Accounts.AccountLogEntry);
   error @1 :Error;
 }
 
-struct GetAllowedMethodsParameters {
+struct SessionsListMethodsParameters {
 }
 
-struct GetAllowedMethodsResults {
+struct SessionsListMethodsResults {
   result @0 :List(ResultEntry);
   error @1 :Error;
 
@@ -104,68 +104,68 @@ struct GetAllowedMethodsResults {
   }
 }
 
-struct GetCommunityGuidelinesParameters {
+struct DocumentsGetCommunityGuidelinesParameters {
 }
 
-struct GetCommunityGuidelinesResults {
+struct DocumentsGetCommunityGuidelinesResults {
   result @0 :Server.ServerDocument;
   error @1 :Error;
 }
 
-struct GetPrivacyPolicyParameters {
+struct DocumentsGetPrivacyPolicyParameters {
 }
 
-struct GetPrivacyPolicyResults {
+struct DocumentsGetPrivacyPolicyResults {
   result @0 :Server.ServerDocument;
   error @1 :Error;
 }
 
-struct GetSelfParameters {
+struct AccountsGetSelfParameters {
 }
 
-struct GetSelfResults {
+struct AccountsGetSelfResults {
   result @0 :Objects.Peer;
   error @1 :Error;
 }
 
-struct GetServerInfoParameters {
+struct ServerGetInfoParameters {
 }
 
-struct GetServerInfoResults {
+struct ServerGetInfoResults {
   result @0 :Server.ServerInfo;
   error @1 :Error;
 }
 
-struct GetSessionStateParameters {
+struct SessionsGetStateParameters {
 }
 
-struct GetSessionStateResults {
+struct SessionsGetStateResults {
   result @0 :Objects.SessionInfo;
   error @1 :Error;
 }
 
-struct GetStandingParameters {
+struct AccountsGetStandingParameters {
   peer @0 :Text;
   sessionKey @1 :Cryptography.TypedKey;
 }
 
-struct GetStandingResults {
+struct AccountsGetStandingResults {
   result @0 :Objects.Standing;
   error @1 :Error;
 }
 
-struct GetTermsOfServiceParameters {
+struct DocumentsGetTermsOfServiceParameters {
 }
 
-struct GetTermsOfServiceResults {
+struct DocumentsGetTermsOfServiceResults {
   result @0 :Server.ServerDocument;
   error @1 :Error;
 }
 
-struct GetUsageParameters {
+struct AccountsGetUsageParameters {
 }
 
-struct GetUsageResults {
+struct AccountsGetUsageResults {
   result @0 :List(Objects.UsageEntry);
   error @1 :Error;
 }
@@ -227,29 +227,29 @@ struct RelationshipsCheckResults {
   error @1 :Error;
 }
 
-struct RequestCleanupParameters {
+struct AccountsRequestCleanupParameters {
   scopes @0 :List(Enums.CleanupScope);
 }
 
-struct RequestCleanupResults {
+struct AccountsRequestCleanupResults {
   result @0 :Objects.CleanupResult;
   error @1 :Error;
 }
 
-struct ResolvePeerParameters {
+struct PeersResolveParameters {
   peer @0 :Text;
 }
 
-struct ResolvePeerResults {
+struct PeersResolveResults {
   result @0 :Objects.Peer;
   error @1 :Error;
 }
 
-struct ResolvePeersParameters {
+struct PeersResolveManyParameters {
   peers @0 :List(Text);
 }
 
-struct ResolvePeersResults {
+struct PeersResolveManyResults {
   result @0 :List(Objects.Peer);
   error @1 :Error;
 }
@@ -314,12 +314,12 @@ struct SettingsGetInformationFieldResults {
   error @1 :Error;
 }
 
-struct SettingsInformationFieldExistsParameters {
+struct SettingsCheckInformationFieldParameters {
   field @0 :Enums.InformationFieldName;
   hasField @1 :Bool;
 }
 
-struct SettingsInformationFieldExistsResults {
+struct SettingsCheckInformationFieldResults {
   result @0 :Bool;
   error @1 :Error;
 }
@@ -611,34 +611,34 @@ struct UpdatesUnsubscribeResults {
   error @1 :Error;
 }
 
-struct VerificationOtpAuthenticationParameters {
+struct VerificationAuthenticateOtpParameters {
   code @0 :Text;
 }
 
-struct VerificationOtpAuthenticationResults {
+struct VerificationAuthenticateOtpResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct VerificationPasswordAuthenticationParameters {
+struct VerificationAuthenticatePasswordParameters {
   password @0 :Text;
 }
 
-struct VerificationPasswordAuthenticationResults {
+struct VerificationAuthenticatePasswordResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct VerificationProofOfWorkParameters {
+struct VerificationSolveProofOfWorkParameters {
   solution @0 :Int64;
 }
 
-struct VerificationProofOfWorkResults {
+struct VerificationSolveProofOfWorkResults {
   result @0 :Bool;
   error @1 :Error;
 }
 
-struct VerifySignatureParameters {
+struct SignaturesVerifyParameters {
   peer @0 :Text;
   sessionKey @1 :Cryptography.TypedKey;
   signature @2 :Data;
@@ -647,7 +647,7 @@ struct VerifySignatureParameters {
   hasTime @5 :Bool;
 }
 
-struct VerifySignatureResults {
+struct SignaturesVerifyResults {
   result @0 :Objects.SignatureVerification;
   error @1 :Error;
 }
