@@ -72,7 +72,7 @@ struct BoardsListChangesResults {
 
 struct BoardsListCommentsParameters {
   board @0 :Text;
-  post @1 :Core.Uuid;
+  postUuid @1 :Core.Uuid;
   after @2 :Int64;
   hasAfter @3 :Bool;
   limit @4 :Int32;
