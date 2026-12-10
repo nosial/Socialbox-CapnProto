@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+
+jobs:
+  schemas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Cap'n Proto
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends capnproto libcapnp-dev
+          capnp --version
+
+      - name: Check the schemas
+        run: make check
+
+      - name: Build and package
+        run: make dist
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: socialbox-capnp
+          path: build/
+          if-no-files-found: error
