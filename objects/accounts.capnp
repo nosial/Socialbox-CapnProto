@@ -1,0 +1,50 @@
+@0x95bfc3780ba169ad;
+
+using Enums = import "/enums/accounts.capnp";
+using Contacts = import "/objects/contacts.capnp";
+using Cryptography = import "/objects/cryptography.capnp";
+
+# A signed entry of an account log.
+struct AccountLogEntry {
+  address @0 :Text;
+  seq @1 :Int64;
+  prev @2 :Data;
+  type @3 :Enums.AccountLogEntryType;
+  hasType @4 :Bool;
+  key @5 :Cryptography.TypedKey;
+  kexKey @6 :Cryptography.TypedKey;
+  members @7 :List(Cryptography.TypedKey);
+  blocksHead @8 :Contacts.RelationshipHead;
+  revocationsHead @9 :Contacts.RelationshipHead;
+  time @10 :Int64;
+  signer @11 :Cryptography.TypedKey;
+  signature @12 :Data;
+}
+
+# The position and hash of the newest entry of a log.
+struct AccountLogHead {
+  seq @0 :Int64;
+  hash @1 :Data;
+}
+
+# A session of an account, as its account log describes it.
+struct AccountSession {
+  signingKey @0 :Cryptography.TypedKey;
+  kexKey @1 :Cryptography.TypedKey;
+  added @2 :Int64;
+  revoked @3 :Int64;
+  status @4 :Enums.SessionStatus;
+  hasStatus @5 :Bool;
+  blocksHead @6 :Contacts.RelationshipHead;
+  revocationsHead @7 :Contacts.RelationshipHead;
+}
+
+# The log heads a sender's server saw when it stamped a delivery, with the transparency roots that hold them.
+struct Witness {
+  author @0 :AccountLogHead;
+  peer @1 :AccountLogHead;
+  authorSize @2 :Int64;
+  authorRoot @3 :Data;
+  peerSize @4 :Int64;
+  peerRoot @5 :Data;
+}
