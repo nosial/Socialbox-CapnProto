@@ -108,6 +108,7 @@ enum TransportType {
   tcp @0;
   websocket @1;
   http @2;
+  http3 @3;
 }
 
 # What a cleanup request frees.
