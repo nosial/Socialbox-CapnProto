@@ -52,6 +52,7 @@ struct BoardEntry {
   time @13 :Int64;
   signer @14 :Cryptography.TypedKey;
   signature @15 :Data;
+  epochKeys @16 :Data;
 }
 
 # A board as its server describes it.
