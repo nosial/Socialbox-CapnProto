@@ -19,6 +19,7 @@ struct AccountLogEntry {
   time @10 :Int64;
   signer @11 :Cryptography.TypedKey;
   signature @12 :Data;
+  chainFrom @13 :Int64;
 }
 
 # The position and hash of the newest entry of a log.
