@@ -9,9 +9,10 @@ using BoardsMethods = import "/objects/methods/boards.capnp";
 using ChatsMethods = import "/objects/methods/chats.capnp";
 using ProxyMethods = import "/objects/methods/proxy.capnp";
 using BotsMethods = import "/objects/methods/bots.capnp";
+using ReportsMethods = import "/objects/methods/reports.capnp";
 
 # The bootstrap capability. Each method hands out a function set the session may use.
-interface Session @0xb5a0c0de00000008 {
+interface Session @0xb5a0c0de00000100 {
   core @0 () -> (cap :Core);
   files @1 () -> (cap :Files);
   inbox @2 () -> (cap :Inbox);
@@ -19,11 +20,12 @@ interface Session @0xb5a0c0de00000008 {
   chats @4 () -> (cap :Chats);
   proxy @5 () -> (cap :Proxy);
   bots @6 () -> (cap :Bots);
+  reports @7 () -> (cap :Reports);
 }
 
 # Exported by a client to receive pushed update pages.
 
-interface UpdateListener @0xb5a0c0de00000009 {
+interface UpdateListener @0xb5a0c0de00000101 {
   push @0 Updates.UpdatePush -> Stream.StreamResult;
 }
 
@@ -92,6 +94,8 @@ interface Core @0xb5a0c0de00000001 {
   updatesSet @61 CoreMethods.UpdatesSetParameters -> CoreMethods.UpdatesSetResults;
   updatesSubscribe @62 CoreMethods.UpdatesSubscribeParameters -> CoreMethods.UpdatesSubscribeResults;
   updatesUnsubscribe @63 CoreMethods.UpdatesUnsubscribeParameters -> CoreMethods.UpdatesUnsubscribeResults;
+  sessionsRefill @64 CoreMethods.SessionsRefillParameters -> CoreMethods.SessionsRefillResults;
+  sessionsSetPush @65 CoreMethods.SessionsSetPushParameters -> CoreMethods.SessionsSetPushResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
@@ -177,4 +181,8 @@ interface Bots @0xb5a0c0de00000007 {
   botsIssueKey @5 BotsMethods.BotsIssueKeyParameters -> BotsMethods.BotsIssueKeyResults;
   botsRevokeKey @6 BotsMethods.BotsRevokeKeyParameters -> BotsMethods.BotsRevokeKeyResults;
   botsDelete @7 BotsMethods.BotsDeleteParameters -> BotsMethods.BotsDeleteResults;
+}
+
+interface Reports @0xb5a0c0de00000008 {
+  reportsCreate @0 ReportsMethods.ReportsCreateParameters -> ReportsMethods.ReportsCreateResults;
 }
