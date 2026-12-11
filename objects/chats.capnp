@@ -170,6 +170,7 @@ struct ChatSettings {
   remote @11 :Bool;
   cleanup @12 :Int64;
   picture @13 :Files.FileReference;
+  newcomerWait @14 :Int32;
 }
 
 # A sealed signal (such as typing) of a chat, pushed with an update page.
