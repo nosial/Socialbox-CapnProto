@@ -114,6 +114,7 @@ struct BoardSettings {
   listed @8 :Bool;
   cleanup @9 :Int64;
   picture @10 :Files.FileReference;
+  newcomerWait @11 :Int32;
 }
 
 # A signed vote on a board item.
