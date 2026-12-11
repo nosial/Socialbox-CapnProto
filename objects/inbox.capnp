@@ -69,6 +69,10 @@ struct InboxReceipt {
   received @2 :Int64;
   hostKey @3 :Cryptography.TypedKey;
   signature @4 :Data;
+  index @5 :Int32;
+  size @6 :Int32;
+  root @7 :Data;
+  path @8 :List(Data);
 }
 
 # What a mailbox accepts, and how long it keeps it.
