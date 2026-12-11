@@ -78,6 +78,24 @@ struct SessionsCloseResults {
   error @1 :Error;
 }
 
+struct SessionsRefillParameters {
+  solution @0 :Int64;
+}
+
+struct SessionsRefillResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SessionsSetPushParameters {
+  endpoint @0 :Text;
+}
+
+struct SessionsSetPushResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
 struct AccountsGetLogParameters {
   peer @0 :Text;
   after @1 :Int64;
