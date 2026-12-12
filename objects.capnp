@@ -8,6 +8,7 @@ using Chats = import "/objects/chats.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Files = import "/objects/files.capnp";
 using Inbox = import "/objects/inbox.capnp";
+using Management = import "/objects/management.capnp";
 using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
@@ -135,6 +136,34 @@ struct PageOfJoinRequest {
 # A numbered page of peer addresses.
 struct PageOfPeerAddress {
   items @0 :List(Text);
+  page @1 :Int32;
+  more @2 :Bool;
+}
+
+# A numbered page of accounts, as administrators see them.
+struct PageOfManagementAccountInfo {
+  items @0 :List(Management.ManagementAccountInfo);
+  page @1 :Int32;
+  more @2 :Bool;
+}
+
+# A numbered page of hosted spaces, as administrators see them.
+struct PageOfManagementSpaceInfo {
+  items @0 :List(Management.ManagementSpaceInfo);
+  page @1 :Int32;
+  more @2 :Bool;
+}
+
+# A numbered page of reported subjects.
+struct PageOfManagementReportInfo {
+  items @0 :List(Management.ManagementReportInfo);
+  page @1 :Int32;
+  more @2 :Bool;
+}
+
+# A numbered page of administrator actions.
+struct PageOfManagementLogEntry {
+  items @0 :List(Management.ManagementLogEntry);
   page @1 :Int32;
   more @2 :Bool;
 }
