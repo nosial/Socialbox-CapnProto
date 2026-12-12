@@ -11,6 +11,7 @@ using ProxyMethods = import "/objects/methods/proxy.capnp";
 using BotsMethods = import "/objects/methods/bots.capnp";
 using ReportsMethods = import "/objects/methods/reports.capnp";
 using ManagementMethods = import "/objects/methods/management.capnp";
+using P2pMethods = import "/objects/methods/p2p.capnp";
 
 # The bootstrap capability. Each method hands out a function set the session may use.
 interface Session @0xb5a0c0de00000100 {
@@ -23,6 +24,7 @@ interface Session @0xb5a0c0de00000100 {
   bots @6 () -> (cap :Bots);
   reports @7 () -> (cap :Reports);
   management @8 () -> (cap :Management);
+  p2p @9 () -> (cap :P2p);
 }
 
 # Exported by a client to receive pushed update pages.
@@ -208,4 +210,11 @@ interface Management @0xb5a0c0de00000009 {
   managementGetReports @15 ManagementMethods.ManagementGetReportsParameters -> ManagementMethods.ManagementGetReportsResults;
   managementDeleteReports @16 ManagementMethods.ManagementDeleteReportsParameters -> ManagementMethods.ManagementDeleteReportsResults;
   managementListLog @17 ManagementMethods.ManagementListLogParameters -> ManagementMethods.ManagementListLogResults;
+}
+
+interface P2p @0xb5a0c0de0000000a {
+  p2pSignal @0 P2pMethods.P2pSignalParameters -> P2pMethods.P2pSignalResults;
+  p2pDeliverSignals @1 P2pMethods.P2pDeliverSignalsParameters -> P2pMethods.P2pDeliverSignalsResults;
+  p2pGetCall @2 P2pMethods.P2pGetCallParameters -> P2pMethods.P2pGetCallResults;
+  p2pGetIceServers @3 P2pMethods.P2pGetIceServersParameters -> P2pMethods.P2pGetIceServersResults;
 }
