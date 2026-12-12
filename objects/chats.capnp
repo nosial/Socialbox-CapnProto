@@ -124,6 +124,7 @@ struct ChatMessageView {
   pinned @6 :Bool;
   reactions @7 :List(ReactionsEntry);
   modseq @8 :Int64;
+  withheld @9 :Bool;
 
   # How many members reacted with one reaction.
   struct ReactionsEntry {
