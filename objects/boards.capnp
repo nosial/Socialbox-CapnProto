@@ -99,6 +99,7 @@ struct BoardItemView {
   removed @10 :Bool;
   deleted @11 :Bool;
   modseq @12 :Int64;
+  withheld @13 :Bool;
 }
 
 # The settings of a board.
