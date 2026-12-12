@@ -298,6 +298,7 @@ struct SettingsDeleteInformationFieldResults {
 struct SettingsDeleteOtpParameters {
   code @0 :Text;
   password @1 :Text;
+  authorization @2 :Accounts.FactorAuthorization;
 }
 
 struct SettingsDeleteOtpResults {
@@ -307,6 +308,7 @@ struct SettingsDeleteOtpResults {
 
 struct SettingsDeletePasswordParameters {
   password @0 :Text;
+  authorization @1 :Accounts.FactorAuthorization;
 }
 
 struct SettingsDeletePasswordResults {
@@ -360,6 +362,7 @@ struct SettingsListSessionsResults {
 
 struct SettingsSetOtpParameters {
   password @0 :Text;
+  authorization @1 :Accounts.FactorAuthorization;
 }
 
 struct SettingsSetOtpResults {
@@ -369,6 +372,7 @@ struct SettingsSetOtpResults {
 
 struct SettingsSetPasswordParameters {
   password @0 :Text;
+  authorization @1 :Accounts.FactorAuthorization;
 }
 
 struct SettingsSetPasswordResults {
@@ -411,6 +415,7 @@ struct SettingsUpdateInformationPrivacyResults {
 struct SettingsUpdatePasswordParameters {
   password @0 :Text;
   existingPassword @1 :Text;
+  authorization @2 :Accounts.FactorAuthorization;
 }
 
 struct SettingsUpdatePasswordResults {
