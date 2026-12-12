@@ -8,6 +8,7 @@ using Accounts = import "/objects/accounts.capnp";
 using Files = import "/objects/files.capnp";
 using Shareables = import "/objects/shareables.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+using P2pEnums = import "/enums/p2p.capnp";
 
 # What changed in a chat after a cursor.
 struct ChatChanges {
@@ -30,6 +31,15 @@ struct ChatContent {
   key @6 :Data;
   epoch @7 :Int64;
   alias @8 :Objects.Alias;
+  call @9 :ChatCall;
+}
+
+# A direct call, recorded in its chat once it ended.
+struct ChatCall {
+  callUuid @0 :Core.Uuid;
+  media @1 :List(P2pEnums.P2pMediaType);
+  outcome @2 :P2pEnums.P2pCallOutcome;
+  duration @3 :Int64;
 }
 
 # Where a reader of a chat's changes stands.
