@@ -12,4 +12,5 @@ enum BotFeature {
   remote @7;
   admin @8;
   aliases @9;
+  calls @10;
 }
