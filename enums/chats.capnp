@@ -47,6 +47,7 @@ enum ChatMessageType {
   read @5;
   join @6;
   rekey @7;
+  call @8;
 }
 
 # The type of a change of a chat's roster.
