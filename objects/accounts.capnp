@@ -1,8 +1,19 @@
 @0x95bfc3780ba169ad;
 
+using Core = import "/core.capnp";
 using Enums = import "/enums/accounts.capnp";
 using Contacts = import "/objects/contacts.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+
+# The account key's approval of one change to a second factor, by one session.
+struct FactorAuthorization {
+  address @0 :Text;
+  method @1 :Text;
+  session @2 :Core.Uuid;
+  time @3 :Int64;
+  signer @4 :Cryptography.TypedKey;
+  signature @5 :Data;
+}
 
 # A signed entry of an account log.
 struct AccountLogEntry {
