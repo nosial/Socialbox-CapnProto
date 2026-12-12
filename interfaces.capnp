@@ -10,6 +10,7 @@ using ChatsMethods = import "/objects/methods/chats.capnp";
 using ProxyMethods = import "/objects/methods/proxy.capnp";
 using BotsMethods = import "/objects/methods/bots.capnp";
 using ReportsMethods = import "/objects/methods/reports.capnp";
+using ManagementMethods = import "/objects/methods/management.capnp";
 
 # The bootstrap capability. Each method hands out a function set the session may use.
 interface Session @0xb5a0c0de00000100 {
@@ -21,6 +22,7 @@ interface Session @0xb5a0c0de00000100 {
   proxy @5 () -> (cap :Proxy);
   bots @6 () -> (cap :Bots);
   reports @7 () -> (cap :Reports);
+  management @8 () -> (cap :Management);
 }
 
 # Exported by a client to receive pushed update pages.
@@ -185,4 +187,25 @@ interface Bots @0xb5a0c0de00000007 {
 
 interface Reports @0xb5a0c0de00000008 {
   reportsCreate @0 ReportsMethods.ReportsCreateParameters -> ReportsMethods.ReportsCreateResults;
+}
+
+interface Management @0xb5a0c0de00000009 {
+  managementGetServer @0 ManagementMethods.ManagementGetServerParameters -> ManagementMethods.ManagementGetServerResults;
+  managementListAccounts @1 ManagementMethods.ManagementListAccountsParameters -> ManagementMethods.ManagementListAccountsResults;
+  managementGetAccount @2 ManagementMethods.ManagementGetAccountParameters -> ManagementMethods.ManagementGetAccountResults;
+  managementListSessions @3 ManagementMethods.ManagementListSessionsParameters -> ManagementMethods.ManagementListSessionsResults;
+  managementCloseSessions @4 ManagementMethods.ManagementCloseSessionsParameters -> ManagementMethods.ManagementCloseSessionsResults;
+  managementSetAccountStatus @5 ManagementMethods.ManagementSetAccountStatusParameters -> ManagementMethods.ManagementSetAccountStatusResults;
+  managementDeleteAccount @6 ManagementMethods.ManagementDeleteAccountParameters -> ManagementMethods.ManagementDeleteAccountResults;
+  managementSetVerified @7 ManagementMethods.ManagementSetVerifiedParameters -> ManagementMethods.ManagementSetVerifiedResults;
+  managementDeleteInformationField @8 ManagementMethods.ManagementDeleteInformationFieldParameters -> ManagementMethods.ManagementDeleteInformationFieldResults;
+  managementDeletePicture @9 ManagementMethods.ManagementDeletePictureParameters -> ManagementMethods.ManagementDeletePictureResults;
+  managementTransferBot @10 ManagementMethods.ManagementTransferBotParameters -> ManagementMethods.ManagementTransferBotResults;
+  managementListSpaces @11 ManagementMethods.ManagementListSpacesParameters -> ManagementMethods.ManagementListSpacesResults;
+  managementWithholdSpace @12 ManagementMethods.ManagementWithholdSpaceParameters -> ManagementMethods.ManagementWithholdSpaceResults;
+  managementWithholdItem @13 ManagementMethods.ManagementWithholdItemParameters -> ManagementMethods.ManagementWithholdItemResults;
+  managementListReports @14 ManagementMethods.ManagementListReportsParameters -> ManagementMethods.ManagementListReportsResults;
+  managementGetReports @15 ManagementMethods.ManagementGetReportsParameters -> ManagementMethods.ManagementGetReportsResults;
+  managementDeleteReports @16 ManagementMethods.ManagementDeleteReportsParameters -> ManagementMethods.ManagementDeleteReportsResults;
+  managementListLog @17 ManagementMethods.ManagementListLogParameters -> ManagementMethods.ManagementListLogResults;
 }
