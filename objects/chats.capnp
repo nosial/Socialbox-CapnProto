@@ -39,7 +39,8 @@ struct ChatCall {
   callUuid @0 :Core.Uuid;
   media @1 :List(P2pEnums.P2pMediaType);
   outcome @2 :P2pEnums.P2pCallOutcome;
-  duration @3 :Int64;
+  hasOutcome @3 :Bool;
+  duration @4 :Int64;
 }
 
 # Where a reader of a chat's changes stands.
