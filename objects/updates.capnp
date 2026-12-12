@@ -6,6 +6,7 @@ using Chats = import "/objects/chats.capnp";
 using Inbox = import "/objects/inbox.capnp";
 using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
+using P2p = import "/objects/p2p.capnp";
 
 # Pages of several update streams.
 struct UpdateBatch {
@@ -34,6 +35,7 @@ struct UpdatePage {
     chatChanges @7 :List(Chats.ChatChanges);
     boardChanges @8 :List(Boards.BoardChanges);
     sealedRecords @9 :List(Spaces.SealedRecord);
+    p2pEnvelopes @16 :List(P2p.P2pEnvelope);
   }
   cursor @10 :Int64;
   more @11 :Bool;
