@@ -72,7 +72,7 @@ enum PrivacyState {
 
 # A flag of a peer.
 enum PeerFlag {
-  admin @0;
+  administrator @0;
   moderator @1;
   verified @2;
   bot @3;
