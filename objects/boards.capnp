@@ -22,10 +22,9 @@ struct BoardChanges {
 struct BoardContent {
   title @0 :Text;
   text @1 :Text;
-  html @2 :Text;
-  items @3 :List(Shareables.Shareable);
-  alias @4 :Objects.Alias;
-  folder @5 :Text;
+  items @2 :List(Shareables.Shareable);
+  alias @3 :Objects.Alias;
+  folder @4 :Text;
 }
 
 # Where a reader of a board's changes stands.
