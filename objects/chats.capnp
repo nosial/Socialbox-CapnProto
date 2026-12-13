@@ -23,15 +23,14 @@ struct ChatChanges {
 # The content of a chat message, whose hash the message signs.
 struct ChatContent {
   text @0 :Text;
-  entities @1 :List(ChatEntity);
-  mentions @2 :List(Text);
-  items @3 :List(Shareables.Shareable);
-  forward @4 :ChatForward;
-  reaction @5 :Text;
-  key @6 :Data;
-  epoch @7 :Int64;
-  alias @8 :Objects.Alias;
-  call @9 :ChatCall;
+  mentions @1 :List(Text);
+  items @2 :List(Shareables.Shareable);
+  forward @3 :ChatForward;
+  reaction @4 :Text;
+  key @5 :Data;
+  epoch @6 :Int64;
+  alias @7 :Objects.Alias;
+  call @8 :ChatCall;
 }
 
 # A direct call, recorded in its chat once it ended.
@@ -47,16 +46,6 @@ struct ChatCall {
 struct ChatCursor {
   chat @0 :Text;
   after @1 :Int64;
-}
-
-# A formatted span of a chat message's text.
-struct ChatEntity {
-  type @0 :Enums.ChatEntityType;
-  hasType @1 :Bool;
-  offset @2 :Int32;
-  length @3 :Int32;
-  url @4 :Text;
-  mention @5 :Text;
 }
 
 # A signed entry of a chat's log.
