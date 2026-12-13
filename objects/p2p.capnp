@@ -114,7 +114,7 @@ struct P2pCall {
   scope @0 :Text;
   callUuid @1 :Core.Uuid;
   started @2 :Int64;
-  settings @3 :P2pEnvelope;
+  settings @3 :List(P2pEnvelope);
   participants @4 :List(P2pEnvelope);
   controls @5 :List(P2pEnvelope);
 }
