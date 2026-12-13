@@ -1,17 +1,5 @@
 @0xa7843467ae99ceac;
 
-# The formatting of a span of a chat message.
-enum ChatEntityType {
-  unknown @0;
-  bold @1;
-  italic @2;
-  code @3;
-  pre @4;
-  link @5;
-  mention @6;
-  command @7;
-}
-
 # The type of a chat log entry.
 enum ChatEntryType {
   unknown @0;
