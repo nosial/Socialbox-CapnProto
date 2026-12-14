@@ -4,6 +4,7 @@ using Core = import "/core.capnp";
 using Error = Core.Error;
 using Objects = import "/objects.capnp";
 using Inbox = import "/objects/inbox.capnp";
+using Contacts = import "/objects/contacts.capnp";
 
 struct InboxAckParameters {
   position @0 :Int64;
@@ -67,6 +68,17 @@ struct InboxListParameters {
 
 struct InboxListResults {
   result @0 :Objects.CursorPageOfInboxItem;
+  error @1 :Error;
+}
+
+struct InboxRequestParameters {
+  recipient @0 :Text;
+  pass @1 :Contacts.ReachPass;
+  note @2 :Text;
+}
+
+struct InboxRequestResults {
+  result @0 :Bool;
   error @1 :Error;
 }
 
