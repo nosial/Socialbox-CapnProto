@@ -50,3 +50,18 @@ struct TrustGrant {
   signer @6 :Cryptography.TypedKey;
   signature @7 :Data;
 }
+# A pass to find and write to an account that is not discoverable. A contact pass carries the trust grant it belongs
+# to when it is shown to resolve.
+struct ReachPass {
+  passUuid @0 :Core.Uuid;
+  type @1 :Enums.ReachPassType;
+  hasType @2 :Bool;
+  token @3 :Data;
+  grant @4 :TrustGrant;
+}
+
+# Whether an account can be found by anyone, and the key its home server checks its reach passes with.
+struct ReachSettings {
+  key @0 :Data;
+  discoverable @1 :Bool;
+}
