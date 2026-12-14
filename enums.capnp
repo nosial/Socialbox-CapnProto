@@ -68,7 +68,8 @@ enum InformationFieldName {
 # Who sees an information field.
 enum PrivacyState {
   public @0;
-  private @1;
+  contacts @1;
+  private @2;
 }
 
 # A flag of a peer.
