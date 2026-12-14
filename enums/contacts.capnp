@@ -14,3 +14,9 @@ enum RelationshipEntryType {
   unblock @1;
   revoke @2;
 }
+
+# Who a reach pass was made for: one contact, or anyone the account shared a contact link with.
+enum ReachPassType {
+  contact @0;
+  link @1;
+}
