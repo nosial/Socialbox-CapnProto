@@ -28,6 +28,20 @@ struct FilesCreateResults {
   error @1 :Error;
 }
 
+struct FilesRehostParameters {
+  fileUuid @0 :Core.Uuid;
+  chunkSize @1 :Int32;
+  chunkCount @2 :Int64;
+  finalSize @3 :Int32;
+  container @4 :Text;
+  containerProof @5 :Data;
+}
+
+struct FilesRehostResults {
+  result @0 :Files.FileUpload;
+  error @1 :Error;
+}
+
 struct FilesDeleteParameters {
   fileUuids @0 :List(Core.Uuid);
 }
