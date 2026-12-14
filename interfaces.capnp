@@ -100,6 +100,7 @@ interface Core @0xb5a0c0de00000001 {
   updatesUnsubscribe @63 CoreMethods.UpdatesUnsubscribeParameters -> CoreMethods.UpdatesUnsubscribeResults;
   sessionsRefill @64 CoreMethods.SessionsRefillParameters -> CoreMethods.SessionsRefillResults;
   sessionsSetPush @65 CoreMethods.SessionsSetPushParameters -> CoreMethods.SessionsSetPushResults;
+  accountsImportLog @66 CoreMethods.AccountsImportLogParameters -> CoreMethods.AccountsImportLogResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
@@ -113,6 +114,7 @@ interface Files @0xb5a0c0de00000002 {
   filesGrant @7 FilesMethods.FilesGrantParameters -> FilesMethods.FilesGrantResults;
   filesRevoke @8 FilesMethods.FilesRevokeParameters -> FilesMethods.FilesRevokeResults;
   filesListGrants @9 FilesMethods.FilesListGrantsParameters -> FilesMethods.FilesListGrantsResults;
+  filesRehost @10 FilesMethods.FilesRehostParameters -> FilesMethods.FilesRehostResults;
 }
 
 interface Inbox @0xb5a0c0de00000003 {
