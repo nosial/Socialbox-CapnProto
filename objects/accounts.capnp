@@ -31,6 +31,7 @@ struct AccountLogEntry {
   signer @11 :Cryptography.TypedKey;
   signature @12 :Data;
   chainFrom @13 :Int64;
+  compromised @14 :Bool;
 }
 
 # The position and hash of the newest entry of a log.
@@ -49,6 +50,7 @@ struct AccountSession {
   hasStatus @5 :Bool;
   blocksHead @6 :Contacts.RelationshipHead;
   revocationsHead @7 :Contacts.RelationshipHead;
+  compromised @8 :Bool;
 }
 
 # The log heads a sender's server saw when it stamped a delivery, with the transparency roots that hold them.
