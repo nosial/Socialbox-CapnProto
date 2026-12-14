@@ -143,4 +143,5 @@ struct MessageSummary {
   messageUuid @8 :Core.Uuid;
   shared @9 :Enums.SharedCategory;
   hasShared @10 :Bool;
+  pass @11 :Contacts.ReachPass;
 }
