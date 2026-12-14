@@ -33,6 +33,10 @@ enum InboxMessageType {
   boardRequest @10;
   chatRequest @11;
   contactGrant @12;
+  accountMoved @13;
+  fileRequest @14;
+  boardMoved @15;
+  chatMoved @16;
 }
 
 # What a message shares.
