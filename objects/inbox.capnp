@@ -5,6 +5,7 @@ using Enums = import "/enums/inbox.capnp";
 using Objects = import "/objects.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+using Contacts = import "/objects/contacts.capnp";
 using Shareables = import "/objects/shareables.capnp";
 
 # A sealed mail for one recipient.
@@ -18,6 +19,7 @@ struct Delivery {
   category @6 :Enums.InboxCategory;
   hasCategory @7 :Bool;
   bot @8 :Bool;
+  pass @9 :Contacts.ReachPass;
 }
 
 # Where one delivery stands.
@@ -60,6 +62,7 @@ struct InboxItem {
   hasCategory @11 :Bool;
   bot @12 :Bool;
   forgotten @13 :Bool;
+  passUuid @14 :Core.Uuid;
 }
 
 # The recipient server's signed receipt of a delivery.
