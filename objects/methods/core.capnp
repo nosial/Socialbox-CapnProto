@@ -111,6 +111,9 @@ struct AccountsGetLogParameters {
   peer @0 :Text;
   after @1 :Int64;
   hasAfter @2 :Bool;
+  pass @3 :Contacts.ReachPass;
+  known @4 :Accounts.AccountLogHead;
+  sessionKey @5 :Cryptography.TypedKey;
 }
 
 struct AccountsGetLogResults {
@@ -176,6 +179,8 @@ struct SessionsGetStateResults {
 struct AccountsGetStandingParameters {
   peer @0 :Text;
   sessionKey @1 :Cryptography.TypedKey;
+  pass @2 :Contacts.ReachPass;
+  known @3 :Accounts.AccountLogHead;
 }
 
 struct AccountsGetStandingResults {
@@ -267,6 +272,7 @@ struct AccountsRequestCleanupResults {
 
 struct PeersResolveParameters {
   peer @0 :Text;
+  pass @1 :Contacts.ReachPass;
 }
 
 struct PeersResolveResults {
@@ -276,6 +282,7 @@ struct PeersResolveResults {
 
 struct PeersResolveManyParameters {
   peers @0 :List(Text);
+  passes @1 :List(Contacts.ReachPass);
 }
 
 struct PeersResolveManyResults {
@@ -596,6 +603,8 @@ struct TransparencyGetProofParameters {
   peer @0 :Text;
   knownSize @1 :Int64;
   hasKnownSize @2 :Bool;
+  pass @3 :Contacts.ReachPass;
+  known @4 :Accounts.AccountLogHead;
 }
 
 struct TransparencyGetProofResults {
@@ -683,5 +692,23 @@ struct SignaturesVerifyParameters {
 
 struct SignaturesVerifyResults {
   result @0 :Objects.SignatureVerification;
+  error @1 :Error;
+}
+struct SettingsGetReachParameters {
+}
+
+struct SettingsGetReachResults {
+  result @0 :Contacts.ReachSettings;
+  error @1 :Error;
+}
+
+struct SettingsSetReachParameters {
+  key @0 :Data;
+  discoverable @1 :Bool;
+  hasDiscoverable @2 :Bool;
+}
+
+struct SettingsSetReachResults {
+  result @0 :Bool;
   error @1 :Error;
 }
