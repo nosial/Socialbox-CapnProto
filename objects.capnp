@@ -177,6 +177,7 @@ struct Peer {
   registered @4 :Int64;
   bot @5 :Bots.BotProfile;
   picture @6 :Files.FileReference;
+  movedTo @7 :Text;
 }
 
 # The state of a session.
