@@ -49,6 +49,17 @@ struct AccountsAppendLogResults {
   error @1 :Error;
 }
 
+struct AccountsImportLogParameters {
+  entries @0 :List(Accounts.AccountLogEntry);
+  boxes @1 :List(Sync.KeyBox);
+  link @2 :Sync.RootLink;
+}
+
+struct AccountsImportLogResults {
+  result @0 :Accounts.AccountLogHead;
+  error @1 :Error;
+}
+
 struct BlocksListParameters {
   after @0 :Int64;
   hasAfter @1 :Bool;
