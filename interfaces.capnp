@@ -101,6 +101,8 @@ interface Core @0xb5a0c0de00000001 {
   sessionsRefill @64 CoreMethods.SessionsRefillParameters -> CoreMethods.SessionsRefillResults;
   sessionsSetPush @65 CoreMethods.SessionsSetPushParameters -> CoreMethods.SessionsSetPushResults;
   accountsImportLog @66 CoreMethods.AccountsImportLogParameters -> CoreMethods.AccountsImportLogResults;
+  settingsGetReach @67 CoreMethods.SettingsGetReachParameters -> CoreMethods.SettingsGetReachResults;
+  settingsSetReach @68 CoreMethods.SettingsSetReachParameters -> CoreMethods.SettingsSetReachResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
