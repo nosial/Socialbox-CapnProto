@@ -7,6 +7,8 @@ enum AccountLogEntryType {
   sessionRevoke @2;
   generation @3;
   accountKeyRotate @4;
+  recoveryKeySet @5;
+  move @6;
 }
 
 # Where a session of an account stands.
