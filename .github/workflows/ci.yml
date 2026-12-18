@@ -27,12 +27,23 @@ jobs:
       - name: Build and package
         run: make dist
 
-      - name: Upload the build
+      - name: Upload the package
         uses: actions/upload-artifact@v7
         with:
-          name: socialbox-capnp
-          path: |
-            build/socialbox-capnp-*.tar.gz
-            build/socialbox-schemas.bin
-            build/SHA256SUMS
+          path: build/socialbox-capnp-*.tar.gz
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload the compiled schemas
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/socialbox-schemas.bin
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload the checksums
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/SHA256SUMS
+          archive: false
           if-no-files-found: error
