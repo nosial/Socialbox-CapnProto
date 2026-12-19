@@ -19,6 +19,7 @@ struct SealedRecord {
   sealed @4 :Data;
   modseq @5 :Int64;
   stored @6 :Int64;
+  files @7 :List(Core.Uuid);
 }
 
 # A proof of membership, administration or ownership of a private space.
