@@ -10,6 +10,7 @@ using Boards = import "/objects/boards.capnp";
 struct BoardsAppendParameters {
   board @0 :Text;
   entries @1 :List(Boards.BoardEntry);
+  picture @2 :Data;
 }
 
 struct BoardsAppendResults {
