@@ -42,7 +42,6 @@ enum BoardItemType {
   comment @2;
   edit @3;
   delete @4;
-  file @5;
 }
 
 # The order of a board's posts.
