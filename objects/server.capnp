@@ -3,7 +3,7 @@
 using Core = import "/core.capnp";
 using Enums = import "/enums.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
-using Files = import "/objects/files.capnp";
+using Objects = import "/objects.capnp";
 
 # A retiring host key's signature over its successor.
 struct HostKeyEndorsement {
@@ -33,7 +33,7 @@ struct ServerInfo {
   transports @4 :List(Enums.TransportType);
   capabilities @5 :List(Text);
   properties @6 :Core.Value;
-  picture @7 :Files.FileReference;
+  picture @7 :Objects.Picture;
   issued @8 :Int64;
   hostKey @9 :Cryptography.TypedKey;
   signature @10 :Data;
