@@ -33,6 +33,7 @@ struct ChatsAdmitDirectResults {
 struct ChatsAppendParameters {
   chat @0 :Text;
   entries @1 :List(Chats.ChatEntry);
+  picture @2 :Data;
 }
 
 struct ChatsAppendResults {
