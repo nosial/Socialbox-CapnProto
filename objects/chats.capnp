@@ -5,7 +5,6 @@ using Enums = import "/enums/chats.capnp";
 using SpaceEnums = import "/enums/spaces.capnp";
 using Objects = import "/objects.capnp";
 using Accounts = import "/objects/accounts.capnp";
-using Files = import "/objects/files.capnp";
 using Shareables = import "/objects/shareables.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
 using P2pEnums = import "/enums/p2p.capnp";
@@ -170,7 +169,7 @@ struct ChatSettings {
   listed @10 :Bool;
   remote @11 :Bool;
   cleanup @12 :Int64;
-  picture @13 :Files.FileReference;
+  picture @13 :Objects.Picture;
   newcomerWait @14 :Int32;
 }
 
