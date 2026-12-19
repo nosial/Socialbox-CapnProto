@@ -5,7 +5,6 @@ using Enums = import "/enums/boards.capnp";
 using SpaceEnums = import "/enums/spaces.capnp";
 using Objects = import "/objects.capnp";
 using Accounts = import "/objects/accounts.capnp";
-using Files = import "/objects/files.capnp";
 using Shareables = import "/objects/shareables.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
 
@@ -24,7 +23,6 @@ struct BoardContent {
   text @1 :Text;
   items @2 :List(Shareables.Shareable);
   alias @3 :Objects.Alias;
-  folder @4 :Text;
 }
 
 # Where a reader of a board's changes stands.
@@ -113,7 +111,7 @@ struct BoardSettings {
   remote @7 :Bool;
   listed @8 :Bool;
   cleanup @9 :Int64;
-  picture @10 :Files.FileReference;
+  picture @10 :Objects.Picture;
   newcomerWait @11 :Int32;
 }
 
