@@ -6,7 +6,6 @@ using Enums = import "/enums.capnp";
 using Objects = import "/objects.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Contacts = import "/objects/contacts.capnp";
-using Files = import "/objects/files.capnp";
 using Server = import "/objects/server.capnp";
 using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
@@ -334,6 +333,15 @@ struct SettingsDeletePasswordResults {
   error @1 :Error;
 }
 
+struct PicturesGetParameters {
+  pictureUuid @0 :Core.Uuid;
+}
+
+struct PicturesGetResults {
+  result @0 :Data;
+  error @1 :Error;
+}
+
 struct SettingsDeletePictureParameters {
 }
 
@@ -399,11 +407,11 @@ struct SettingsSetPasswordResults {
 }
 
 struct SettingsSetPictureParameters {
-  picture @0 :Files.FileReference;
+  image @0 :Data;
 }
 
 struct SettingsSetPictureResults {
-  result @0 :Bool;
+  result @0 :Objects.Picture;
   error @1 :Error;
 }
 
@@ -539,7 +547,8 @@ struct SpacesSetPolicyParameters {
   space @0 :Text;
   cleanup @1 :Int64;
   pictureUuid @2 :Core.Uuid;
-  proof @3 :Spaces.SpaceProof;
+  picture @3 :Data;
+  proof @4 :Spaces.SpaceProof;
 }
 
 struct SpacesSetPolicyResults {
