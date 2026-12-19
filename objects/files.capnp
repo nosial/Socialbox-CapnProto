@@ -30,8 +30,7 @@ struct FileInfo {
   hasStatus @8 :Bool;
   created @9 :Int64;
   completed @10 :Int64;
-  published @11 :Bool;
-  items @12 :List(Core.Uuid);
+  items @11 :List(Core.Uuid);
 }
 
 # Where a file is and the key that opens it.
@@ -43,6 +42,7 @@ struct FileReference {
   contentType @4 :Text;
   size @5 :Int64;
   chunkSize @6 :Int32;
+  hash @7 :Data;
 }
 
 # A file being uploaded, the transfer that uploads it and the chunks it still misses.
