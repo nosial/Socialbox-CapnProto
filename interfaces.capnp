@@ -103,6 +103,7 @@ interface Core @0xb5a0c0de00000001 {
   accountsImportLog @66 CoreMethods.AccountsImportLogParameters -> CoreMethods.AccountsImportLogResults;
   settingsGetReach @67 CoreMethods.SettingsGetReachParameters -> CoreMethods.SettingsGetReachResults;
   settingsSetReach @68 CoreMethods.SettingsSetReachParameters -> CoreMethods.SettingsSetReachResults;
+  picturesGet @69 CoreMethods.PicturesGetParameters -> CoreMethods.PicturesGetResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
