@@ -176,8 +176,16 @@ struct Peer {
   flags @3 :List(Enums.PeerFlag);
   registered @4 :Int64;
   bot @5 :Bots.BotProfile;
-  picture @6 :Files.FileReference;
+  picture @6 :Picture;
   movedTo @7 :Text;
+}
+
+# A display picture, fetched from the domain of whoever shows it. Only a private space's picture has a key.
+struct Picture {
+  pictureUuid @0 :Core.Uuid;
+  hash @1 :Data;
+  size @2 :Int64;
+  key @3 :Data;
 }
 
 # The state of a session.
