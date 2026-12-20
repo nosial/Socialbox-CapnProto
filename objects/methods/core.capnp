@@ -721,3 +721,30 @@ struct SettingsSetReachResults {
   result @0 :Bool;
   error @1 :Error;
 }
+
+struct SettingsEraseAccountParameters {
+  authorization @0 :Accounts.FactorAuthorization;
+  password @1 :Text;
+  code @2 :Text;
+}
+
+struct SettingsEraseAccountResults {
+  result @0 :Int64;
+  error @1 :Error;
+}
+
+struct SettingsCancelEraseParameters {
+}
+
+struct SettingsCancelEraseResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SettingsGetEraseParameters {
+}
+
+struct SettingsGetEraseResults {
+  result @0 :Int64;
+  error @1 :Error;
+}
