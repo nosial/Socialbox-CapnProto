@@ -25,12 +25,10 @@ struct ChallengeInput {
   type @0 :Enums.InputType;
   hasType @1 :Bool;
   parameter @2 :Text;
-  label @3 :Text;
-  description @4 :Text;
-  length @5 :Int32;
-  hasLength @6 :Bool;
-  contentType @7 :Text;
-  url @8 :Text;
+  length @3 :Int32;
+  hasLength @4 :Bool;
+  contentType @5 :Text;
+  url @6 :Text;
 }
 
 # A step a session has to take, and the method that answers it.
