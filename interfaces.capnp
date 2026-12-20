@@ -104,6 +104,9 @@ interface Core @0xb5a0c0de00000001 {
   settingsGetReach @67 CoreMethods.SettingsGetReachParameters -> CoreMethods.SettingsGetReachResults;
   settingsSetReach @68 CoreMethods.SettingsSetReachParameters -> CoreMethods.SettingsSetReachResults;
   picturesGet @69 CoreMethods.PicturesGetParameters -> CoreMethods.PicturesGetResults;
+  settingsEraseAccount @70 CoreMethods.SettingsEraseAccountParameters -> CoreMethods.SettingsEraseAccountResults;
+  settingsCancelErase @71 CoreMethods.SettingsCancelEraseParameters -> CoreMethods.SettingsCancelEraseResults;
+  settingsGetErase @72 CoreMethods.SettingsGetEraseParameters -> CoreMethods.SettingsGetEraseResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
