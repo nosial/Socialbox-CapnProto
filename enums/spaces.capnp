@@ -29,6 +29,20 @@ enum SpacePosting {
   everyone @3;
 }
 
+# A property of a space that people read. A list of properties is in this order.
+enum SpacePropertyName {
+  title @0;
+  description @1;
+  topic @2;
+  rules @3;
+  url @4;
+  location @5;
+  language @6;
+  emailAddress @7;
+  phoneNumber @8;
+  accentColor @9;
+}
+
 # How a space is joined.
 enum SpaceJoin {
   invite @0;
