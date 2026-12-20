@@ -53,6 +53,19 @@ struct BotsListResults {
   error @1 :Error;
 }
 
+struct BotsPressParameters {
+  bot @0 :Text;
+  action @1 :Text;
+  messageUuid @2 :Core.Uuid;
+  chatUuid @3 :Core.Uuid;
+  space @4 :Text;
+}
+
+struct BotsPressResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
 struct BotsRevokeKeyParameters {
   bot @0 :Text;
   sessionKey @1 :Cryptography.TypedKey;
