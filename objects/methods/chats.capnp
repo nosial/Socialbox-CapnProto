@@ -206,19 +206,6 @@ struct ChatsListRequestsResults {
   error @1 :Error;
 }
 
-struct ChatsListRosterHistoryParameters {
-  chat @0 :Text;
-  before @1 :Int64;
-  hasBefore @2 :Bool;
-  limit @3 :Int32;
-  hasLimit @4 :Bool;
-}
-
-struct ChatsListRosterHistoryResults {
-  result @0 :List(Chats.ChatRosterBatch);
-  error @1 :Error;
-}
-
 struct ChatsOpenDirectParameters {
   chatUuid @0 :Core.Uuid;
   peer @1 :Text;
