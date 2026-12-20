@@ -190,6 +190,7 @@ interface Bots @0xb5a0c0de00000007 {
   botsIssueKey @5 BotsMethods.BotsIssueKeyParameters -> BotsMethods.BotsIssueKeyResults;
   botsRevokeKey @6 BotsMethods.BotsRevokeKeyParameters -> BotsMethods.BotsRevokeKeyResults;
   botsDelete @7 BotsMethods.BotsDeleteParameters -> BotsMethods.BotsDeleteResults;
+  botsPress @8 BotsMethods.BotsPressParameters -> BotsMethods.BotsPressResults;
 }
 
 interface Reports @0xb5a0c0de00000008 {
