@@ -4,6 +4,7 @@ using Core = import "/core.capnp";
 using Enums = import "/enums/chats.capnp";
 using SpaceEnums = import "/enums/spaces.capnp";
 using Objects = import "/objects.capnp";
+using Spaces = import "/objects/spaces.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Shareables = import "/objects/shareables.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
@@ -16,7 +17,6 @@ struct ChatChanges {
   messages @2 :List(ChatMessageView);
   cursor @3 :Int64;
   more @4 :Bool;
-  roster @5 :List(ChatRosterBatch);
 }
 
 # The content of a chat message, whose hash the message signs.
@@ -112,7 +112,14 @@ struct ChatMessage {
   signature @10 :Data;
 }
 
-# A chat message with its content, its latest edit and its standing.
+# What a service message of a group chat comes from, which is one of its signed log entries or one signed batch of
+# joins and leaves.
+struct ChatService {
+  entry @0 :ChatEntry;
+  roster @1 :ChatRosterBatch;
+}
+
+# A message of a chat with its content, its latest edit and its standing, or a service message.
 struct ChatMessageView {
   message @0 :ChatMessage;
   content @1 :ChatContent;
@@ -124,6 +131,7 @@ struct ChatMessageView {
   reactions @7 :List(ReactionsEntry);
   modseq @8 :Int64;
   withheld @9 :Bool;
+  service @10 :ChatService;
 
   # How many members reacted with one reaction.
   struct ReactionsEntry {
@@ -156,21 +164,20 @@ struct ChatRosterChange {
 
 # The settings of a chat.
 struct ChatSettings {
-  title @0 :Text;
-  description @1 :Text;
-  posting @2 :SpaceEnums.SpacePosting;
-  hasPosting @3 :Bool;
-  join @4 :SpaceEnums.SpaceJoin;
-  hasJoin @5 :Bool;
-  files @6 :Bool;
-  reactions @7 :Bool;
-  slowMode @8 :Int32;
-  history @9 :Bool;
-  listed @10 :Bool;
-  remote @11 :Bool;
-  cleanup @12 :Int64;
-  picture @13 :Objects.Picture;
-  newcomerWait @14 :Int32;
+  properties @0 :List(Spaces.SpaceProperty);
+  posting @1 :SpaceEnums.SpacePosting;
+  hasPosting @2 :Bool;
+  join @3 :SpaceEnums.SpaceJoin;
+  hasJoin @4 :Bool;
+  files @5 :Bool;
+  reactions @6 :Bool;
+  slowMode @7 :Int32;
+  history @8 :Bool;
+  listed @9 :Bool;
+  remote @10 :Bool;
+  cleanup @11 :Int64;
+  picture @12 :Objects.Picture;
+  newcomerWait @13 :Int32;
 }
 
 # A sealed signal (such as typing) of a chat, pushed with an update page.
