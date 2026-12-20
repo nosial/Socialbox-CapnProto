@@ -22,6 +22,13 @@ struct SealedRecord {
   files @7 :List(Core.Uuid);
 }
 
+# A property of a space, set with its settings.
+struct SpaceProperty {
+  name @0 :Enums.SpacePropertyName;
+  hasName @1 :Bool;
+  value @2 :Text;
+}
+
 # A proof of membership, administration or ownership of a private space.
 struct SpaceProof {
   epoch @0 :Int64;
