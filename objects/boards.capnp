@@ -4,6 +4,7 @@ using Core = import "/core.capnp";
 using Enums = import "/enums/boards.capnp";
 using SpaceEnums = import "/enums/spaces.capnp";
 using Objects = import "/objects.capnp";
+using Spaces = import "/objects/spaces.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Shareables = import "/objects/shareables.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
@@ -101,18 +102,17 @@ struct BoardItemView {
 
 # The settings of a board.
 struct BoardSettings {
-  title @0 :Text;
-  description @1 :Text;
-  posting @2 :SpaceEnums.SpacePosting;
-  hasPosting @3 :Bool;
-  comments @4 :Bool;
-  votes @5 :Bool;
-  media @6 :Bool;
-  remote @7 :Bool;
-  listed @8 :Bool;
-  cleanup @9 :Int64;
-  picture @10 :Objects.Picture;
-  newcomerWait @11 :Int32;
+  properties @0 :List(Spaces.SpaceProperty);
+  posting @1 :SpaceEnums.SpacePosting;
+  hasPosting @2 :Bool;
+  comments @3 :Bool;
+  votes @4 :Bool;
+  media @5 :Bool;
+  remote @6 :Bool;
+  listed @7 :Bool;
+  cleanup @8 :Int64;
+  picture @9 :Objects.Picture;
+  newcomerWait @10 :Int32;
 }
 
 # A signed vote on a board item.
