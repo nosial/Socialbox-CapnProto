@@ -6,6 +6,7 @@ enum MediaType {
   image @1;
   video @2;
   audio @3;
+  voice @4;
 }
 
 # What a shareable is.
