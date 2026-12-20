@@ -63,6 +63,8 @@ enum InformationFieldName {
   status @8;
   lastSeen @9;
   accentColor @10;
+  biography @11;
+  location @12;
 }
 
 # Who sees an information field.
