@@ -48,6 +48,7 @@ enum EventType {
   inboxDelivery @4;
   chatDelivery @5;
   boardChanged @6;
+  botsPress @7;
 }
 
 # A profile information field.
