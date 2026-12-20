@@ -161,21 +161,20 @@ interface Chats @0xb5a0c0de00000005 {
   chatsListHistory @8 ChatsMethods.ChatsListHistoryParameters -> ChatsMethods.ChatsListHistoryResults;
   chatsGetMessages @9 ChatsMethods.ChatsGetMessagesParameters -> ChatsMethods.ChatsGetMessagesResults;
   chatsListChanges @10 ChatsMethods.ChatsListChangesParameters -> ChatsMethods.ChatsListChangesResults;
-  chatsListRosterHistory @11 ChatsMethods.ChatsListRosterHistoryParameters -> ChatsMethods.ChatsListRosterHistoryResults;
-  chatsResolve @12 ChatsMethods.ChatsResolveParameters -> ChatsMethods.ChatsResolveResults;
-  chatsGetLog @13 ChatsMethods.ChatsGetLogParameters -> ChatsMethods.ChatsGetLogResults;
-  chatsListDirectory @14 ChatsMethods.ChatsListDirectoryParameters -> ChatsMethods.ChatsListDirectoryResults;
-  chatsListMembers @15 ChatsMethods.ChatsListMembersParameters -> ChatsMethods.ChatsListMembersResults;
-  chatsListFiles @16 ChatsMethods.ChatsListFilesParameters -> ChatsMethods.ChatsListFilesResults;
-  chatsSignal @17 ChatsMethods.ChatsSignalParameters -> ChatsMethods.ChatsSignalResults;
-  chatsOpenDirect @18 ChatsMethods.ChatsOpenDirectParameters -> ChatsMethods.ChatsOpenDirectResults;
-  chatsCloseDirect @19 ChatsMethods.ChatsCloseDirectParameters -> ChatsMethods.ChatsCloseDirectResults;
-  chatsListDirect @20 ChatsMethods.ChatsListDirectParameters -> ChatsMethods.ChatsListDirectResults;
-  chatsSendDirect @21 ChatsMethods.ChatsSendDirectParameters -> ChatsMethods.ChatsSendDirectResults;
-  chatsDeliver @22 ChatsMethods.ChatsDeliverParameters -> ChatsMethods.ChatsDeliverResults;
-  chatsDeliverSignal @23 ChatsMethods.ChatsDeliverSignalParameters -> ChatsMethods.ChatsDeliverSignalResults;
-  chatsAdmitDirect @24 ChatsMethods.ChatsAdmitDirectParameters -> ChatsMethods.ChatsAdmitDirectResults;
-  chatsAck @25 ChatsMethods.ChatsAckParameters -> ChatsMethods.ChatsAckResults;
+  chatsResolve @11 ChatsMethods.ChatsResolveParameters -> ChatsMethods.ChatsResolveResults;
+  chatsGetLog @12 ChatsMethods.ChatsGetLogParameters -> ChatsMethods.ChatsGetLogResults;
+  chatsListDirectory @13 ChatsMethods.ChatsListDirectoryParameters -> ChatsMethods.ChatsListDirectoryResults;
+  chatsListMembers @14 ChatsMethods.ChatsListMembersParameters -> ChatsMethods.ChatsListMembersResults;
+  chatsListFiles @15 ChatsMethods.ChatsListFilesParameters -> ChatsMethods.ChatsListFilesResults;
+  chatsSignal @16 ChatsMethods.ChatsSignalParameters -> ChatsMethods.ChatsSignalResults;
+  chatsOpenDirect @17 ChatsMethods.ChatsOpenDirectParameters -> ChatsMethods.ChatsOpenDirectResults;
+  chatsCloseDirect @18 ChatsMethods.ChatsCloseDirectParameters -> ChatsMethods.ChatsCloseDirectResults;
+  chatsListDirect @19 ChatsMethods.ChatsListDirectParameters -> ChatsMethods.ChatsListDirectResults;
+  chatsSendDirect @20 ChatsMethods.ChatsSendDirectParameters -> ChatsMethods.ChatsSendDirectResults;
+  chatsDeliver @21 ChatsMethods.ChatsDeliverParameters -> ChatsMethods.ChatsDeliverResults;
+  chatsDeliverSignal @22 ChatsMethods.ChatsDeliverSignalParameters -> ChatsMethods.ChatsDeliverSignalResults;
+  chatsAdmitDirect @23 ChatsMethods.ChatsAdmitDirectParameters -> ChatsMethods.ChatsAdmitDirectResults;
+  chatsAck @24 ChatsMethods.ChatsAckParameters -> ChatsMethods.ChatsAckResults;
 }
 
 interface Proxy @0xb5a0c0de00000006 {
