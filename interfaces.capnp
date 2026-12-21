@@ -107,6 +107,10 @@ interface Core @0xb5a0c0de00000001 {
   settingsEraseAccount @70 CoreMethods.SettingsEraseAccountParameters -> CoreMethods.SettingsEraseAccountResults;
   settingsCancelErase @71 CoreMethods.SettingsCancelEraseParameters -> CoreMethods.SettingsCancelEraseResults;
   settingsGetErase @72 CoreMethods.SettingsGetEraseParameters -> CoreMethods.SettingsGetEraseResults;
+  verificationAnswerInvitation @73 CoreMethods.VerificationAnswerInvitationParameters -> CoreMethods.VerificationAnswerInvitationResults;
+  invitationsCreate @74 CoreMethods.InvitationsCreateParameters -> CoreMethods.InvitationsCreateResults;
+  invitationsList @75 CoreMethods.InvitationsListParameters -> CoreMethods.InvitationsListResults;
+  invitationsDelete @76 CoreMethods.InvitationsDeleteParameters -> CoreMethods.InvitationsDeleteResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
@@ -219,6 +223,9 @@ interface Management @0xb5a0c0de00000009 {
   managementGetReports @15 ManagementMethods.ManagementGetReportsParameters -> ManagementMethods.ManagementGetReportsResults;
   managementDeleteReports @16 ManagementMethods.ManagementDeleteReportsParameters -> ManagementMethods.ManagementDeleteReportsResults;
   managementListLog @17 ManagementMethods.ManagementListLogParameters -> ManagementMethods.ManagementListLogResults;
+  managementBlock @18 ManagementMethods.ManagementBlockParameters -> ManagementMethods.ManagementBlockResults;
+  managementUnblock @19 ManagementMethods.ManagementUnblockParameters -> ManagementMethods.ManagementUnblockResults;
+  managementListBlocks @20 ManagementMethods.ManagementListBlocksParameters -> ManagementMethods.ManagementListBlocksResults;
 }
 
 interface P2p @0xb5a0c0de0000000a {
