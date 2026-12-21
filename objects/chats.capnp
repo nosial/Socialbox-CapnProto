@@ -26,10 +26,18 @@ struct ChatContent {
   items @2 :List(Shareables.Shareable);
   forward @3 :ChatForward;
   reaction @4 :Text;
-  key @5 :Data;
+  seals @5 :List(ChatRekeySeal);
   epoch @6 :Int64;
   alias @7 :Objects.Alias;
   call @8 :ChatCall;
+}
+
+# The secret a direct chat's rekey mixes into the next key, sealed to one account's encryption key of a generation.
+# check commits to the secret and is the same in both seals, so both accounts derive the same key.
+struct ChatRekeySeal {
+  generation @0 :Int32;
+  seal @1 :Cryptography.SealedKey;
+  check @2 :Data;
 }
 
 # A direct call, recorded in its chat once it ended.
