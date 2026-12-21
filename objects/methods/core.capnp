@@ -41,6 +41,7 @@ struct AccountsAppendLogParameters {
   entries @0 :List(Accounts.AccountLogEntry);
   boxes @1 :List(Sync.KeyBox);
   link @2 :Sync.RootLink;
+  peer @3 :Text;
 }
 
 struct AccountsAppendLogResults {
