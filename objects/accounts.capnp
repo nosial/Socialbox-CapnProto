@@ -62,3 +62,18 @@ struct Witness {
   peerSize @4 :Int64;
   peerRoot @5 :Data;
 }
+
+# An invitation to register on a server, as its creator sees it. The code is shown only once, when it is created.
+struct Invitation {
+  invitationUuid @0 :Core.Uuid;
+  maxUses @1 :Int64;
+  uses @2 :Int64;
+  expires @3 :Int64;
+  created @4 :Int64;
+}
+
+# A new invitation with its code, which the server does not keep.
+struct InvitationCreated {
+  invitation @0 :Invitation;
+  code @1 :Text;
+}
