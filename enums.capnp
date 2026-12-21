@@ -37,6 +37,7 @@ enum SessionFlag {
   verProofOfWork @24;
   logSession @25;
   logImport @26;
+  verInvitation @27;
 }
 
 # The type of an event of the events stream.
