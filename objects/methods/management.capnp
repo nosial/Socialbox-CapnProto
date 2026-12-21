@@ -183,3 +183,31 @@ struct ManagementListLogResults {
   result @0 :Objects.PageOfManagementLogEntry;
   error @1 :Error;
 }
+
+struct ManagementBlockParameters {
+  subject @0 :Text;
+  note @1 :Text;
+}
+
+struct ManagementBlockResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementUnblockParameters {
+  subject @0 :Text;
+}
+
+struct ManagementUnblockResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementListBlocksParameters {
+  page @0 :Methods.PageQuery;
+}
+
+struct ManagementListBlocksResults {
+  result @0 :Objects.PageOfManagementBlockEntry;
+  error @1 :Error;
+}
