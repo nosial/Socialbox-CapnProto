@@ -59,6 +59,7 @@ struct BotsPressParameters {
   messageUuid @2 :Core.Uuid;
   chatUuid @3 :Core.Uuid;
   space @4 :Text;
+  contentSha256 @5 :Data;
 }
 
 struct BotsPressResults {
