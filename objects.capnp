@@ -226,3 +226,10 @@ struct UsageEntry {
   items @3 :Int64;
   itemsLimit @4 :Int64;
 }
+
+# A numbered page of server blocks.
+struct PageOfManagementBlockEntry {
+  items @0 :List(Management.ManagementBlockEntry);
+  page @1 :Int32;
+  more @2 :Bool;
+}
