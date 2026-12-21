@@ -748,3 +748,41 @@ struct SettingsGetEraseResults {
   result @0 :Int64;
   error @1 :Error;
 }
+
+struct VerificationAnswerInvitationParameters {
+  code @0 :Text;
+}
+
+struct VerificationAnswerInvitationResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct InvitationsCreateParameters {
+  maxUses @0 :Int64;
+  hasMaxUses @1 :Bool;
+  expires @2 :Int64;
+  hasExpires @3 :Bool;
+}
+
+struct InvitationsCreateResults {
+  result @0 :Accounts.InvitationCreated;
+  error @1 :Error;
+}
+
+struct InvitationsListParameters {
+}
+
+struct InvitationsListResults {
+  result @0 :List(Accounts.Invitation);
+  error @1 :Error;
+}
+
+struct InvitationsDeleteParameters {
+  invitationUuid @0 :Core.Uuid;
+}
+
+struct InvitationsDeleteResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
