@@ -144,4 +144,6 @@ struct MessageSummary {
   shared @9 :Enums.SharedCategory;
   hasShared @10 :Bool;
   pass @11 :Contacts.ReachPass;
+  importance @12 :Enums.Importance;
+  hasImportance @13 :Bool;
 }
