@@ -75,3 +75,11 @@ struct ManagementLogEntry {
   detail @4 :Text;
   created @5 :Int64;
 }
+
+# An account of another domain, or a whole domain as host@domain, that the server refuses.
+struct ManagementBlockEntry {
+  subject @0 :Text;
+  note @1 :Text;
+  actor @2 :Text;
+  created @3 :Int64;
+}
