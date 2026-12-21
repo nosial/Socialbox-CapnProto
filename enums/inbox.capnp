@@ -36,6 +36,7 @@ enum InboxMessageType {
   accountMoved @13;
   fileRequest @14;
   contactRequest @15;
+  receipt @16;
 }
 
 # What a message shares.
@@ -54,4 +55,12 @@ enum AliasRole {
   to @2;
   cc @3;
   participant @4;
+}
+
+# How much a message matters, in its sender's word.
+enum Importance {
+  unknown @0;
+  low @1;
+  normal @2;
+  high @3;
 }
