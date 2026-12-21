@@ -20,6 +20,9 @@ struct ManagementServerInfo {
   chats @11 :Int64;
   privateSpaces @12 :Int64;
   reports @13 :Int64;
+  registration @14 :Bool;
+  invitations @15 :Text;
+  blocks @16 :Int64;
 }
 
 # A local account, as its server's administrators see it. Only public profile fields are shown.
