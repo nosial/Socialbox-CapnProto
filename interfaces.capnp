@@ -112,6 +112,7 @@ interface Core @0xb5a0c0de00000001 {
   invitationsList @75 CoreMethods.InvitationsListParameters -> CoreMethods.InvitationsListResults;
   invitationsDelete @76 CoreMethods.InvitationsDeleteParameters -> CoreMethods.InvitationsDeleteResults;
   verificationAnswerChallenge @77 CoreMethods.VerificationAnswerChallengeParameters -> CoreMethods.VerificationAnswerChallengeResults;
+  spacesGetStandings @78 CoreMethods.SpacesGetStandingsParameters -> CoreMethods.SpacesGetStandingsResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
