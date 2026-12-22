@@ -76,6 +76,14 @@ struct P2pSframeKey {
   key @1 :Data;
 }
 
+# A sender's signed list of the frames it sealed under a key, so a device that forwards them cannot make up others.
+struct P2pMediaSeal {
+  keyId @0 :Int64;
+  first @1 :Int64;
+  digests @2 :Data;
+  signature @3 :Data;
+}
+
 # A step of asking for a forwarded stream.
 struct P2pForward {
   type @0 :Enums.P2pForwardType;
