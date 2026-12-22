@@ -80,3 +80,15 @@ struct InvitationCreated {
   invitation @0 :Invitation;
   code @1 :Text;
 }
+
+# What the calling account may still invite.
+struct InvitationAllowance {
+  allowed @0 :Bool;
+  available @1 :Int64;
+  open @2 :Int64;
+  maxOpen @3 :Int64;
+  maxUses @4 :Int64;
+  remaining @5 :Int64;
+  hasRemaining @6 :Bool;
+  resets @7 :Int64;
+}
