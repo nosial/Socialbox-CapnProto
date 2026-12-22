@@ -51,13 +51,20 @@ struct TrustGrant {
   signature @7 :Data;
 }
 # A pass to find and write to an account that is not discoverable. A contact pass carries the trust grant it belongs
-# to when it is shown to resolve.
+# to when it is shown to resolve. A pass with a scope only opens the mailbox, and only for one thread.
 struct ReachPass {
   passUuid @0 :Core.Uuid;
   type @1 :Enums.ReachPassType;
   hasType @2 :Bool;
   token @3 :Data;
   grant @4 :TrustGrant;
+  scope @5 :Core.Uuid;
+}
+
+# A scoped pass of one account, as a message or a private space hands it to the others there.
+struct SharedPass {
+  account @0 :Text;
+  pass @1 :ReachPass;
 }
 
 # Whether an account can be found by anyone, and the key its home server checks its reach passes with.
