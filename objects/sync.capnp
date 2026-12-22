@@ -14,6 +14,7 @@ struct KeyBox {
 struct RootLink {
   generation @0 :Int64;
   sealed @1 :Data;
+  heads @2 :Data;
 }
 
 # A sync record that changed, and its positions.
