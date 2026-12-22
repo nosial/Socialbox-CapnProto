@@ -15,7 +15,7 @@ struct P2pSignal {
   toKey @6 :Cryptography.TypedKey;
   seq @7 :Int64;
   time @8 :Int64;
-  payload @9 :P2pPayload;
+  payload @9 :Data;
   signer @10 :Cryptography.TypedKey;
   signature @11 :Data;
 }
