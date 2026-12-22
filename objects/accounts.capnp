@@ -33,6 +33,7 @@ struct AccountLogEntry {
   chainFrom @13 :Int64;
   compromised @14 :Bool;
   rootCheck @15 :Data;
+  spaceHeads @16 :List(Data);
 }
 
 # The position and hash of the newest entry of a log.
@@ -52,6 +53,7 @@ struct AccountSession {
   blocksHead @6 :Contacts.RelationshipHead;
   revocationsHead @7 :Contacts.RelationshipHead;
   compromised @8 :Bool;
+  spaceHeads @9 :List(Data);
 }
 
 # The log heads a sender's server saw when it stamped a delivery, with the transparency roots that hold them.
