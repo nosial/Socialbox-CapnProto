@@ -113,6 +113,7 @@ interface Core @0xb5a0c0de00000001 {
   invitationsDelete @76 CoreMethods.InvitationsDeleteParameters -> CoreMethods.InvitationsDeleteResults;
   verificationAnswerChallenge @77 CoreMethods.VerificationAnswerChallengeParameters -> CoreMethods.VerificationAnswerChallengeResults;
   spacesGetStandings @78 CoreMethods.SpacesGetStandingsParameters -> CoreMethods.SpacesGetStandingsResults;
+  transparencyGetHead @79 CoreMethods.TransparencyGetHeadParameters -> CoreMethods.TransparencyGetHeadResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
