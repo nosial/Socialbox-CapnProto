@@ -827,3 +827,11 @@ struct SpacesGetStandingsResults {
   result @0 :List(Objects.Standing);
   error @1 :Error;
 }
+
+struct InvitationsGetAllowanceParameters {
+}
+
+struct InvitationsGetAllowanceResults {
+  result @0 :Accounts.InvitationAllowance;
+  error @1 :Error;
+}
