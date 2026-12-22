@@ -787,3 +787,14 @@ struct InvitationsDeleteResults {
   result @0 :Bool;
   error @1 :Error;
 }
+
+struct VerificationAnswerChallengeParameters {
+  flag @0 :Enums.SessionFlag;
+  answer @1 :Text;
+  hasFlag @2 :Bool;
+}
+
+struct VerificationAnswerChallengeResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
