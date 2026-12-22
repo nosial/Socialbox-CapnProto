@@ -609,6 +609,15 @@ struct TransparencyGetConsistencyResults {
   error @1 :Error;
 }
 
+struct TransparencyGetHeadParameters {
+  domain @0 :Text;
+}
+
+struct TransparencyGetHeadResults {
+  result @0 :Transparency.TransparencyHead;
+  error @1 :Error;
+}
+
 struct TransparencyGetProofParameters {
   peer @0 :Text;
   knownSize @1 :Int64;
