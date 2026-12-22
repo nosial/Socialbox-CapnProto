@@ -3,6 +3,8 @@
 using Core = import "/core.capnp";
 using Enums = import "/enums.capnp";
 using Objects = import "/objects.capnp";
+using Accounts = import "/objects/accounts.capnp";
+using ManagementEnums = import "/enums/management.capnp";
 
 # What a server holds, as its administrators see it. Counts of function sets the server does not run are 0.
 struct ManagementServerInfo {
@@ -23,6 +25,7 @@ struct ManagementServerInfo {
   registration @14 :Bool;
   invitations @15 :Text;
   blocks @16 :Int64;
+  registrationSet @17 :Bool;
 }
 
 # A local account, as its server's administrators see it. Only public profile fields are shown.
@@ -38,6 +41,7 @@ struct ManagementAccountInfo {
   usage @8 :List(Objects.UsageEntry);
   created @9 :Int64;
   updated @10 :Int64;
+  admitted @11 :Int64;
 }
 
 # A board or group chat hosted by the server. A private space shows only what the server holds of it.
@@ -77,6 +81,7 @@ struct ManagementLogEntry {
   target @3 :Text;
   detail @4 :Text;
   created @5 :Int64;
+  reason @6 :Text;
 }
 
 # An account of another domain, or a whole domain as host@domain, that the server refuses.
@@ -85,4 +90,48 @@ struct ManagementBlockEntry {
   note @1 :Text;
   actor @2 :Text;
   created @3 :Int64;
+}
+
+# An administrator of the server. The host and those the configuration names hold every permission.
+struct ManagementAdministrator {
+  address @0 :Text;
+  permissions @1 :List(ManagementEnums.ManagementPermission);
+  configured @2 :Bool;
+  promotedBy @3 :Text;
+  created @4 :Int64;
+  updated @5 :Int64;
+}
+
+# An open invitation of the server. Its creator is empty when it belongs to the server itself.
+struct ManagementInvitationEntry {
+  invitation @0 :Accounts.Invitation;
+  creator @1 :Text;
+}
+
+# How the server is doing. Times are in milliseconds and sizes in bytes.
+struct ManagementStatus {
+  version @0 :Text;
+  started @1 :Int64;
+  databaseLatency @2 :Int64;
+  storeBytes @3 :Int64;
+  memoryUsed @4 :Int64;
+  memoryMax @5 :Int64;
+  diskFree @6 :Int64;
+  diskTotal @7 :Int64;
+  connections @8 :Int64;
+  deliveries @9 :List(ManagementDeliveries);
+  changedDomains @10 :List(Text);
+}
+
+# What waits to be delivered to another domain.
+struct ManagementDeliveries {
+  domain @0 :Text;
+  waiting @1 :Int64;
+}
+
+# The host keys of another domain, as fingerprints.
+struct ManagementHostKeys {
+  domain @0 :Text;
+  known @1 :List(Text);
+  published @2 :List(Text);
 }
