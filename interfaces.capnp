@@ -139,6 +139,7 @@ interface Inbox @0xb5a0c0de00000003 {
   inboxGetSettings @7 InboxMethods.InboxGetSettingsParameters -> InboxMethods.InboxGetSettingsResults;
   inboxSetSettings @8 InboxMethods.InboxSetSettingsParameters -> InboxMethods.InboxSetSettingsResults;
   inboxRequest @9 InboxMethods.InboxRequestParameters -> InboxMethods.InboxRequestResults;
+  inboxDismissAlerts @10 InboxMethods.InboxDismissAlertsParameters -> InboxMethods.InboxDismissAlertsResults;
 }
 
 interface Boards @0xb5a0c0de00000004 {
