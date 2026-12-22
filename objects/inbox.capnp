@@ -64,6 +64,7 @@ struct InboxItem {
   forgotten @13 :Bool;
   passUuid @14 :Core.Uuid;
   body @15 :Data;
+  passScope @16 :Core.Uuid;
 }
 
 # The recipient server's signed receipt of a delivery.
@@ -122,6 +123,8 @@ struct Message {
   content @12 :Core.Value;
   items @13 :List(Shareables.Shareable);
   aliases @14 :List(MessageAlias);
+  standing @15 :Objects.Standing;
+  passes @16 :List(Contacts.SharedPass);
 }
 
 # An alias a message speaks for, and its part in the message.
