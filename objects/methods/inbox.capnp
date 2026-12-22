@@ -33,6 +33,15 @@ struct InboxDeliverResults {
   error @1 :Error;
 }
 
+struct InboxDismissAlertsParameters {
+  itemUuids @0 :List(Core.Uuid);
+}
+
+struct InboxDismissAlertsResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
 struct InboxGetParameters {
   itemUuids @0 :List(Core.Uuid);
 }
