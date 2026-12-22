@@ -16,6 +16,7 @@ enum InboxCategory {
   invitation @3;
   notification @4;
   system @5;
+  alert @6;
 }
 
 # The type of an inbox message.
@@ -37,6 +38,7 @@ enum InboxMessageType {
   fileRequest @14;
   contactRequest @15;
   receipt @16;
+  alert @17;
 }
 
 # What a message shares.
