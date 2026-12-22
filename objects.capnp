@@ -233,3 +233,10 @@ struct PageOfManagementBlockEntry {
   page @1 :Int32;
   more @2 :Bool;
 }
+
+# A page of open invitations.
+struct PageOfManagementInvitationEntry {
+  items @0 :List(Management.ManagementInvitationEntry);
+  page @1 :Int32;
+  more @2 :Bool;
+}
