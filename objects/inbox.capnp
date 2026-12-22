@@ -46,7 +46,7 @@ struct InboxChange {
   modseq @1 :Int64;
 }
 
-# An item of a mailbox, with its sealed key and summary but not its body.
+# An item of a mailbox, with its sealed key and summary but not its body. An alert carries its body too.
 struct InboxItem {
   itemUuid @0 :Core.Uuid;
   deliveryUuid @1 :Core.Uuid;
@@ -63,6 +63,7 @@ struct InboxItem {
   bot @12 :Bool;
   forgotten @13 :Bool;
   passUuid @14 :Core.Uuid;
+  body @15 :Data;
 }
 
 # The recipient server's signed receipt of a delivery.
