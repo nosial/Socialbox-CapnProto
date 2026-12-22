@@ -798,3 +798,13 @@ struct VerificationAnswerChallengeResults {
   result @0 :Bool;
   error @1 :Error;
 }
+
+struct SpacesGetStandingsParameters {
+  space @0 :Text;
+  signers @1 :List(Cryptography.TypedKey);
+}
+
+struct SpacesGetStandingsResults {
+  result @0 :List(Objects.Standing);
+  error @1 :Error;
+}
