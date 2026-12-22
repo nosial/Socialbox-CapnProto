@@ -85,7 +85,7 @@ struct BoardItem {
 # A board item with its content, its latest edit and its standing.
 struct BoardItemView {
   item @0 :BoardItem;
-  content @1 :BoardContent;
+  content @1 :Data;
   edit @2 :BoardItem;
   score @3 :Int64;
   upvotes @4 :Int64;
