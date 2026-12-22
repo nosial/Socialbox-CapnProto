@@ -32,6 +32,7 @@ struct AccountLogEntry {
   signature @12 :Data;
   chainFrom @13 :Int64;
   compromised @14 :Bool;
+  rootCheck @15 :Data;
 }
 
 # The position and hash of the newest entry of a log.
