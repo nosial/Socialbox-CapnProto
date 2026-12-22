@@ -89,7 +89,7 @@ struct ChatEnvelope {
 struct ChatForward {
   chat @0 :Text;
   original @1 :ChatMessage;
-  content @2 :ChatContent;
+  content @2 :Data;
 }
 
 # A chat as its server describes it.
@@ -130,7 +130,7 @@ struct ChatService {
 # A message of a chat with its content, its latest edit and its standing, or a service message.
 struct ChatMessageView {
   message @0 :ChatMessage;
-  content @1 :ChatContent;
+  content @1 :Data;
   edit @2 :ChatMessage;
   seq @3 :Int64;
   deleted @4 :Bool;
@@ -231,7 +231,7 @@ struct DirectDelivery {
 # The sealed content of a direct chat event.
 struct DirectEvent {
   message @0 :ChatMessage;
-  content @1 :ChatContent;
+  content @1 :Data;
 }
 
 # A sealed signal of a direct chat, relayed by the servers.
