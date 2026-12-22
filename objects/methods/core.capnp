@@ -225,6 +225,16 @@ struct GrantsRevokeResults {
   error @1 :Error;
 }
 
+struct RelationshipsImportParameters {
+  entries @0 :List(Contacts.RelationshipEntry);
+  salt @1 :Data;
+}
+
+struct RelationshipsImportResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
 struct NotificationsListMutedParameters {
   threadUuids @0 :List(Core.Uuid);
 }
