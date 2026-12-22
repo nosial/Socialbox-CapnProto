@@ -78,6 +78,7 @@ struct BoardsListCommentsParameters {
   hasAfter @3 :Bool;
   limit @4 :Int32;
   hasLimit @5 :Bool;
+  afterUuid @6 :Core.Uuid;
 }
 
 struct BoardsListCommentsResults {
