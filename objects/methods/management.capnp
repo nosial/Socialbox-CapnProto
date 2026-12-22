@@ -7,6 +7,7 @@ using Objects = import "/objects.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Management = import "/objects/management.capnp";
 using Methods = import "/objects/methods.capnp";
+using ManagementEnums = import "/enums/management.capnp";
 
 struct ManagementGetServerParameters {
 }
@@ -48,6 +49,7 @@ struct ManagementListSessionsResults {
 
 struct ManagementCloseSessionsParameters {
   account @0 :Text;
+  reason @1 :Text;
 }
 
 struct ManagementCloseSessionsResults {
@@ -59,6 +61,7 @@ struct ManagementSetAccountStatusParameters {
   account @0 :Text;
   status @1 :Enums.StandingStatus;
   hasStatus @2 :Bool;
+  reason @3 :Text;
 }
 
 struct ManagementSetAccountStatusResults {
@@ -68,6 +71,7 @@ struct ManagementSetAccountStatusResults {
 
 struct ManagementDeleteAccountParameters {
   account @0 :Text;
+  reason @1 :Text;
 }
 
 struct ManagementDeleteAccountResults {
@@ -79,6 +83,7 @@ struct ManagementSetVerifiedParameters {
   account @0 :Text;
   verified @1 :Bool;
   hasVerified @2 :Bool;
+  reason @3 :Text;
 }
 
 struct ManagementSetVerifiedResults {
@@ -90,6 +95,7 @@ struct ManagementDeleteInformationFieldParameters {
   account @0 :Text;
   field @1 :Enums.InformationFieldName;
   hasField @2 :Bool;
+  reason @3 :Text;
 }
 
 struct ManagementDeleteInformationFieldResults {
@@ -99,6 +105,7 @@ struct ManagementDeleteInformationFieldResults {
 
 struct ManagementDeletePictureParameters {
   account @0 :Text;
+  reason @1 :Text;
 }
 
 struct ManagementDeletePictureResults {
@@ -109,6 +116,7 @@ struct ManagementDeletePictureResults {
 struct ManagementTransferBotParameters {
   bot @0 :Text;
   owner @1 :Text;
+  reason @2 :Text;
 }
 
 struct ManagementTransferBotResults {
@@ -131,6 +139,7 @@ struct ManagementListSpacesResults {
 
 struct ManagementWithholdSpaceParameters {
   space @0 :Text;
+  reason @1 :Text;
 }
 
 struct ManagementWithholdSpaceResults {
@@ -141,6 +150,7 @@ struct ManagementWithholdSpaceResults {
 struct ManagementWithholdItemParameters {
   space @0 :Text;
   itemUuid @1 :Core.Uuid;
+  reason @2 :Text;
 }
 
 struct ManagementWithholdItemResults {
@@ -177,6 +187,9 @@ struct ManagementDeleteReportsResults {
 
 struct ManagementListLogParameters {
   page @0 :Methods.PageQuery;
+  actor @1 :Text;
+  target @2 :Text;
+  method @3 :Text;
 }
 
 struct ManagementListLogResults {
@@ -209,5 +222,114 @@ struct ManagementListBlocksParameters {
 
 struct ManagementListBlocksResults {
   result @0 :Objects.PageOfManagementBlockEntry;
+  error @1 :Error;
+}
+
+struct ManagementPromoteParameters {
+  account @0 :Text;
+  permissions @1 :List(ManagementEnums.ManagementPermission);
+  reason @2 :Text;
+}
+
+struct ManagementPromoteResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementDemoteParameters {
+  account @0 :Text;
+  reason @1 :Text;
+}
+
+struct ManagementDemoteResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementListAdministratorsParameters {
+}
+
+struct ManagementListAdministratorsResults {
+  result @0 :List(Management.ManagementAdministrator);
+  error @1 :Error;
+}
+
+struct ManagementSetRegistrationParameters {
+  registration @0 :Bool;
+  hasRegistration @1 :Bool;
+  invitations @2 :Text;
+}
+
+struct ManagementSetRegistrationResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementListInvitationsParameters {
+  page @0 :Methods.PageQuery;
+}
+
+struct ManagementListInvitationsResults {
+  result @0 :Objects.PageOfManagementInvitationEntry;
+  error @1 :Error;
+}
+
+struct ManagementDeleteInvitationParameters {
+  invitationUuid @0 :Core.Uuid;
+}
+
+struct ManagementDeleteInvitationResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementDeleteFactorsParameters {
+  account @0 :Text;
+  password @1 :Bool;
+  hasPassword @2 :Bool;
+  otp @3 :Bool;
+  hasOtp @4 :Bool;
+  reason @5 :Text;
+}
+
+struct ManagementDeleteFactorsResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementGetStatusParameters {
+}
+
+struct ManagementGetStatusResults {
+  result @0 :Management.ManagementStatus;
+  error @1 :Error;
+}
+
+struct ManagementGetHostKeysParameters {
+  domain @0 :Text;
+}
+
+struct ManagementGetHostKeysResults {
+  result @0 :Management.ManagementHostKeys;
+  error @1 :Error;
+}
+
+struct ManagementAcceptHostKeysParameters {
+  domain @0 :Text;
+  keys @1 :List(Text);
+}
+
+struct ManagementAcceptHostKeysResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ManagementAnnounceParameters {
+  title @0 :Text;
+  text @1 :Text;
+}
+
+struct ManagementAnnounceResults {
+  result @0 :Bool;
   error @1 :Error;
 }
