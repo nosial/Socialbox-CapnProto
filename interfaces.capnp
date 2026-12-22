@@ -115,6 +115,7 @@ interface Core @0xb5a0c0de00000001 {
   spacesGetStandings @78 CoreMethods.SpacesGetStandingsParameters -> CoreMethods.SpacesGetStandingsResults;
   transparencyGetHead @79 CoreMethods.TransparencyGetHeadParameters -> CoreMethods.TransparencyGetHeadResults;
   relationshipsImport @80 CoreMethods.RelationshipsImportParameters -> CoreMethods.RelationshipsImportResults;
+  invitationsGetAllowance @81 CoreMethods.InvitationsGetAllowanceParameters -> CoreMethods.InvitationsGetAllowanceResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
@@ -231,6 +232,17 @@ interface Management @0xb5a0c0de00000009 {
   managementBlock @18 ManagementMethods.ManagementBlockParameters -> ManagementMethods.ManagementBlockResults;
   managementUnblock @19 ManagementMethods.ManagementUnblockParameters -> ManagementMethods.ManagementUnblockResults;
   managementListBlocks @20 ManagementMethods.ManagementListBlocksParameters -> ManagementMethods.ManagementListBlocksResults;
+  managementPromote @21 ManagementMethods.ManagementPromoteParameters -> ManagementMethods.ManagementPromoteResults;
+  managementDemote @22 ManagementMethods.ManagementDemoteParameters -> ManagementMethods.ManagementDemoteResults;
+  managementListAdministrators @23 ManagementMethods.ManagementListAdministratorsParameters -> ManagementMethods.ManagementListAdministratorsResults;
+  managementSetRegistration @24 ManagementMethods.ManagementSetRegistrationParameters -> ManagementMethods.ManagementSetRegistrationResults;
+  managementListInvitations @25 ManagementMethods.ManagementListInvitationsParameters -> ManagementMethods.ManagementListInvitationsResults;
+  managementDeleteInvitation @26 ManagementMethods.ManagementDeleteInvitationParameters -> ManagementMethods.ManagementDeleteInvitationResults;
+  managementDeleteFactors @27 ManagementMethods.ManagementDeleteFactorsParameters -> ManagementMethods.ManagementDeleteFactorsResults;
+  managementGetStatus @28 ManagementMethods.ManagementGetStatusParameters -> ManagementMethods.ManagementGetStatusResults;
+  managementGetHostKeys @29 ManagementMethods.ManagementGetHostKeysParameters -> ManagementMethods.ManagementGetHostKeysResults;
+  managementAcceptHostKeys @30 ManagementMethods.ManagementAcceptHostKeysParameters -> ManagementMethods.ManagementAcceptHostKeysResults;
+  managementAnnounce @31 ManagementMethods.ManagementAnnounceParameters -> ManagementMethods.ManagementAnnounceResults;
 }
 
 interface P2p @0xb5a0c0de0000000a {
