@@ -5,4 +5,5 @@ struct ProxyTicket {
   ticket @0 :Data;
   domain @1 :Text;
   expires @2 :Int64;
+  keys @3 :List(Data);
 }
