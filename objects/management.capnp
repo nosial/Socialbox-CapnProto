@@ -82,6 +82,9 @@ struct ManagementLogEntry {
   detail @4 :Text;
   created @5 :Int64;
   reason @6 :Text;
+  seq @7 :Int64;
+  previous @8 :Data;
+  hash @9 :Data;
 }
 
 # An account of another domain, or a whole domain as host@domain, that the server refuses.
