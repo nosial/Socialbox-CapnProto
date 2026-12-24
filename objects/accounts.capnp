@@ -4,6 +4,7 @@ using Core = import "/core.capnp";
 using Enums = import "/enums/accounts.capnp";
 using Contacts = import "/objects/contacts.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+using Transparency = import "/objects/transparency.capnp";
 
 # The account key's approval of one change to a second factor, by one session.
 struct FactorAuthorization {
@@ -34,6 +35,12 @@ struct AccountLogEntry {
   compromised @14 :Bool;
   rootCheck @15 :Data;
   spaceHeads @16 :List(Data);
+}
+
+# A page of an account log. The receipts are the proofs the home server made of the new head when the recovery key replaced entries.
+struct AccountLogPage {
+  entries @0 :List(AccountLogEntry);
+  receipts @1 :List(Transparency.TransparencyProof);
 }
 
 # The position and hash of the newest entry of a log.
