@@ -30,6 +30,7 @@ struct ChatContent {
   epoch @6 :Int64;
   alias @7 :Objects.Alias;
   call @8 :ChatCall;
+  logHead @9 :Spaces.SpaceLogHead;
 }
 
 # The secret a direct chat's rekey mixes into the next key, sealed to one account's encryption key of a generation.
