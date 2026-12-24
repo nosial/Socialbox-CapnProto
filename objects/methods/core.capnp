@@ -9,6 +9,7 @@ using Contacts = import "/objects/contacts.capnp";
 using Server = import "/objects/server.capnp";
 using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
+using Protocol = import "/objects/protocol.capnp";
 using Transparency = import "/objects/transparency.capnp";
 using Updates = import "/objects/updates.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
@@ -183,6 +184,7 @@ struct AccountsGetStandingParameters {
   sessionKey @1 :Cryptography.TypedKey;
   pass @2 :Contacts.ReachPass;
   known @3 :Accounts.AccountLogHead;
+  visit @4 :Protocol.Visit;
 }
 
 struct AccountsGetStandingResults {
@@ -532,12 +534,41 @@ struct SpacesPutRecordsResults {
   error @1 :Error;
 }
 
+struct SpacesPutKeysParameters {
+  space @0 :Text;
+  keysUuid @1 :Core.Uuid;
+  epoch @2 :Int64;
+  base @3 :Int64;
+  slots @4 :List(Spaces.SpaceKeySlot);
+  proof @5 :Spaces.SpaceProof;
+}
+
+struct SpacesPutKeysResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct SpacesGetKeysParameters {
+  space @0 :Text;
+  epoch @1 :Int64;
+  tags @2 :List(Data);
+  proof @3 :Spaces.SpaceProof;
+}
+
+struct SpacesGetKeysResults {
+  result @0 :Spaces.SpaceKeys;
+  error @1 :Error;
+}
+
 struct SpacesRekeyParameters {
   space @0 :Text;
   epoch @1 :Int64;
   accessKey @2 :Cryptography.TypedKey;
   adminKey @3 :Cryptography.TypedKey;
-  proof @4 :Spaces.SpaceProof;
+  keysUuid @4 :Core.Uuid;
+  seen @5 :Int64;
+  records @6 :List(Spaces.SealedRecord);
+  proof @7 :Spaces.SpaceProof;
 }
 
 struct SpacesRekeyResults {
@@ -835,5 +866,24 @@ struct InvitationsGetAllowanceParameters {
 
 struct InvitationsGetAllowanceResults {
   result @0 :Accounts.InvitationAllowance;
+  error @1 :Error;
+}
+
+struct ProvisioningPutParameters {
+  mailbox @0 :Core.Uuid;
+  value @1 :Data;
+}
+
+struct ProvisioningPutResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
+
+struct ProvisioningGetParameters {
+  mailbox @0 :Core.Uuid;
+}
+
+struct ProvisioningGetResults {
+  result @0 :Data;
   error @1 :Error;
 }
