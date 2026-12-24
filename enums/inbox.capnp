@@ -25,20 +25,18 @@ enum InboxMessageType {
   mail @1;
   share @2;
   boardInvite @3;
-  boardRekey @4;
-  notification @5;
-  response @6;
-  chatInvite @7;
-  chatRekey @8;
-  chatDecline @9;
-  boardRequest @10;
-  chatRequest @11;
-  contactGrant @12;
-  accountMoved @13;
-  fileRequest @14;
-  contactRequest @15;
-  receipt @16;
-  alert @17;
+  notification @4;
+  response @5;
+  chatInvite @6;
+  chatDecline @7;
+  boardRequest @8;
+  chatRequest @9;
+  contactGrant @10;
+  accountMoved @11;
+  fileRequest @12;
+  contactRequest @13;
+  receipt @14;
+  alert @15;
 }
 
 # What a message shares.
