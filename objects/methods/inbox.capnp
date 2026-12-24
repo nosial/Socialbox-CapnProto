@@ -115,3 +115,11 @@ struct InboxSetSettingsResults {
   result @0 :Inbox.InboxSettings;
   error @1 :Error;
 }
+struct InboxSendAlertParameters {
+  delivery @0 :Inbox.Delivery;
+}
+
+struct InboxSendAlertResults {
+  result @0 :Bool;
+  error @1 :Error;
+}
