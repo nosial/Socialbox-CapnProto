@@ -42,6 +42,7 @@ struct AccountsAppendLogParameters {
   boxes @1 :List(Sync.KeyBox);
   link @2 :Sync.RootLink;
   peer @3 :Text;
+  receipts @4 :List(Transparency.TransparencyProof);
 }
 
 struct AccountsAppendLogResults {
@@ -53,6 +54,7 @@ struct AccountsImportLogParameters {
   entries @0 :List(Accounts.AccountLogEntry);
   boxes @1 :List(Sync.KeyBox);
   link @2 :Sync.RootLink;
+  receipts @3 :List(Transparency.TransparencyProof);
 }
 
 struct AccountsImportLogResults {
@@ -117,7 +119,7 @@ struct AccountsGetLogParameters {
 }
 
 struct AccountsGetLogResults {
-  result @0 :List(Accounts.AccountLogEntry);
+  result @0 :Accounts.AccountLogPage;
   error @1 :Error;
 }
 
