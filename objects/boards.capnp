@@ -24,6 +24,7 @@ struct BoardContent {
   text @1 :Text;
   items @2 :List(Shareables.Shareable);
   alias @3 :Objects.Alias;
+  logHead @4 :Spaces.SpaceLogHead;
 }
 
 # Where a reader of a board's changes stands.
