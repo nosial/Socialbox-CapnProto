@@ -14,6 +14,7 @@ struct HostKeyEndorsement {
   issued @4 :Int64;
   endorser @5 :Cryptography.TypedKey;
   signature @6 :Data;
+  hasRole @7 :Bool;
 }
 
 # A document of the server, such as its terms of service.
