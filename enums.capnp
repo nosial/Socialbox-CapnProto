@@ -103,6 +103,12 @@ enum StandingStatus {
   sessionExpired @3;
 }
 
+# What a host key endorsement says of the key it names.
+enum EndorsementRole {
+  successor @0;
+  former @1;
+}
+
 # A document of the server.
 enum DocumentType {
   termsOfService @0;
