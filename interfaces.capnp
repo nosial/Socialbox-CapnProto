@@ -86,36 +86,40 @@ interface Core @0xb5a0c0de00000001 {
   spacesCreate @49 CoreMethods.SpacesCreateParameters -> CoreMethods.SpacesCreateResults;
   spacesPutRecords @50 CoreMethods.SpacesPutRecordsParameters -> CoreMethods.SpacesPutRecordsResults;
   spacesGetRecords @51 CoreMethods.SpacesGetRecordsParameters -> CoreMethods.SpacesGetRecordsResults;
-  spacesRekey @52 CoreMethods.SpacesRekeyParameters -> CoreMethods.SpacesRekeyResults;
-  spacesDeleteRecords @53 CoreMethods.SpacesDeleteRecordsParameters -> CoreMethods.SpacesDeleteRecordsResults;
-  spacesSetOwnerKey @54 CoreMethods.SpacesSetOwnerKeyParameters -> CoreMethods.SpacesSetOwnerKeyResults;
-  spacesSetPolicy @55 CoreMethods.SpacesSetPolicyParameters -> CoreMethods.SpacesSetPolicyResults;
-  spacesGetUsage @56 CoreMethods.SpacesGetUsageParameters -> CoreMethods.SpacesGetUsageResults;
-  spacesDelete @57 CoreMethods.SpacesDeleteParameters -> CoreMethods.SpacesDeleteResults;
-  accountsGetUsage @58 CoreMethods.AccountsGetUsageParameters -> CoreMethods.AccountsGetUsageResults;
-  accountsRequestCleanup @59 CoreMethods.AccountsRequestCleanupParameters -> CoreMethods.AccountsRequestCleanupResults;
-  updatesPoll @60 CoreMethods.UpdatesPollParameters -> CoreMethods.UpdatesPollResults;
-  updatesSet @61 CoreMethods.UpdatesSetParameters -> CoreMethods.UpdatesSetResults;
-  updatesSubscribe @62 CoreMethods.UpdatesSubscribeParameters -> CoreMethods.UpdatesSubscribeResults;
-  updatesUnsubscribe @63 CoreMethods.UpdatesUnsubscribeParameters -> CoreMethods.UpdatesUnsubscribeResults;
-  sessionsRefill @64 CoreMethods.SessionsRefillParameters -> CoreMethods.SessionsRefillResults;
-  sessionsSetPush @65 CoreMethods.SessionsSetPushParameters -> CoreMethods.SessionsSetPushResults;
-  accountsImportLog @66 CoreMethods.AccountsImportLogParameters -> CoreMethods.AccountsImportLogResults;
-  settingsGetReach @67 CoreMethods.SettingsGetReachParameters -> CoreMethods.SettingsGetReachResults;
-  settingsSetReach @68 CoreMethods.SettingsSetReachParameters -> CoreMethods.SettingsSetReachResults;
-  picturesGet @69 CoreMethods.PicturesGetParameters -> CoreMethods.PicturesGetResults;
-  settingsEraseAccount @70 CoreMethods.SettingsEraseAccountParameters -> CoreMethods.SettingsEraseAccountResults;
-  settingsCancelErase @71 CoreMethods.SettingsCancelEraseParameters -> CoreMethods.SettingsCancelEraseResults;
-  settingsGetErase @72 CoreMethods.SettingsGetEraseParameters -> CoreMethods.SettingsGetEraseResults;
-  verificationAnswerInvitation @73 CoreMethods.VerificationAnswerInvitationParameters -> CoreMethods.VerificationAnswerInvitationResults;
-  invitationsCreate @74 CoreMethods.InvitationsCreateParameters -> CoreMethods.InvitationsCreateResults;
-  invitationsList @75 CoreMethods.InvitationsListParameters -> CoreMethods.InvitationsListResults;
-  invitationsDelete @76 CoreMethods.InvitationsDeleteParameters -> CoreMethods.InvitationsDeleteResults;
-  verificationAnswerChallenge @77 CoreMethods.VerificationAnswerChallengeParameters -> CoreMethods.VerificationAnswerChallengeResults;
-  spacesGetStandings @78 CoreMethods.SpacesGetStandingsParameters -> CoreMethods.SpacesGetStandingsResults;
-  transparencyGetHead @79 CoreMethods.TransparencyGetHeadParameters -> CoreMethods.TransparencyGetHeadResults;
-  relationshipsImport @80 CoreMethods.RelationshipsImportParameters -> CoreMethods.RelationshipsImportResults;
-  invitationsGetAllowance @81 CoreMethods.InvitationsGetAllowanceParameters -> CoreMethods.InvitationsGetAllowanceResults;
+  spacesPutKeys @52 CoreMethods.SpacesPutKeysParameters -> CoreMethods.SpacesPutKeysResults;
+  spacesGetKeys @53 CoreMethods.SpacesGetKeysParameters -> CoreMethods.SpacesGetKeysResults;
+  spacesRekey @54 CoreMethods.SpacesRekeyParameters -> CoreMethods.SpacesRekeyResults;
+  spacesDeleteRecords @55 CoreMethods.SpacesDeleteRecordsParameters -> CoreMethods.SpacesDeleteRecordsResults;
+  spacesSetOwnerKey @56 CoreMethods.SpacesSetOwnerKeyParameters -> CoreMethods.SpacesSetOwnerKeyResults;
+  spacesSetPolicy @57 CoreMethods.SpacesSetPolicyParameters -> CoreMethods.SpacesSetPolicyResults;
+  spacesGetUsage @58 CoreMethods.SpacesGetUsageParameters -> CoreMethods.SpacesGetUsageResults;
+  spacesDelete @59 CoreMethods.SpacesDeleteParameters -> CoreMethods.SpacesDeleteResults;
+  accountsGetUsage @60 CoreMethods.AccountsGetUsageParameters -> CoreMethods.AccountsGetUsageResults;
+  accountsRequestCleanup @61 CoreMethods.AccountsRequestCleanupParameters -> CoreMethods.AccountsRequestCleanupResults;
+  updatesPoll @62 CoreMethods.UpdatesPollParameters -> CoreMethods.UpdatesPollResults;
+  updatesSet @63 CoreMethods.UpdatesSetParameters -> CoreMethods.UpdatesSetResults;
+  updatesSubscribe @64 CoreMethods.UpdatesSubscribeParameters -> CoreMethods.UpdatesSubscribeResults;
+  updatesUnsubscribe @65 CoreMethods.UpdatesUnsubscribeParameters -> CoreMethods.UpdatesUnsubscribeResults;
+  sessionsRefill @66 CoreMethods.SessionsRefillParameters -> CoreMethods.SessionsRefillResults;
+  sessionsSetPush @67 CoreMethods.SessionsSetPushParameters -> CoreMethods.SessionsSetPushResults;
+  accountsImportLog @68 CoreMethods.AccountsImportLogParameters -> CoreMethods.AccountsImportLogResults;
+  settingsGetReach @69 CoreMethods.SettingsGetReachParameters -> CoreMethods.SettingsGetReachResults;
+  settingsSetReach @70 CoreMethods.SettingsSetReachParameters -> CoreMethods.SettingsSetReachResults;
+  picturesGet @71 CoreMethods.PicturesGetParameters -> CoreMethods.PicturesGetResults;
+  settingsEraseAccount @72 CoreMethods.SettingsEraseAccountParameters -> CoreMethods.SettingsEraseAccountResults;
+  settingsCancelErase @73 CoreMethods.SettingsCancelEraseParameters -> CoreMethods.SettingsCancelEraseResults;
+  settingsGetErase @74 CoreMethods.SettingsGetEraseParameters -> CoreMethods.SettingsGetEraseResults;
+  verificationAnswerInvitation @75 CoreMethods.VerificationAnswerInvitationParameters -> CoreMethods.VerificationAnswerInvitationResults;
+  invitationsCreate @76 CoreMethods.InvitationsCreateParameters -> CoreMethods.InvitationsCreateResults;
+  invitationsList @77 CoreMethods.InvitationsListParameters -> CoreMethods.InvitationsListResults;
+  invitationsDelete @78 CoreMethods.InvitationsDeleteParameters -> CoreMethods.InvitationsDeleteResults;
+  verificationAnswerChallenge @79 CoreMethods.VerificationAnswerChallengeParameters -> CoreMethods.VerificationAnswerChallengeResults;
+  spacesGetStandings @80 CoreMethods.SpacesGetStandingsParameters -> CoreMethods.SpacesGetStandingsResults;
+  transparencyGetHead @81 CoreMethods.TransparencyGetHeadParameters -> CoreMethods.TransparencyGetHeadResults;
+  relationshipsImport @82 CoreMethods.RelationshipsImportParameters -> CoreMethods.RelationshipsImportResults;
+  invitationsGetAllowance @83 CoreMethods.InvitationsGetAllowanceParameters -> CoreMethods.InvitationsGetAllowanceResults;
+  provisioningPut @84 CoreMethods.ProvisioningPutParameters -> CoreMethods.ProvisioningPutResults;
+  provisioningGet @85 CoreMethods.ProvisioningGetParameters -> CoreMethods.ProvisioningGetResults;
 }
 
 interface Files @0xb5a0c0de00000002 {
@@ -144,6 +148,7 @@ interface Inbox @0xb5a0c0de00000003 {
   inboxSetSettings @8 InboxMethods.InboxSetSettingsParameters -> InboxMethods.InboxSetSettingsResults;
   inboxRequest @9 InboxMethods.InboxRequestParameters -> InboxMethods.InboxRequestResults;
   inboxDismissAlerts @10 InboxMethods.InboxDismissAlertsParameters -> InboxMethods.InboxDismissAlertsResults;
+  inboxSendAlert @11 InboxMethods.InboxSendAlertParameters -> InboxMethods.InboxSendAlertResults;
 }
 
 interface Boards @0xb5a0c0de00000004 {
