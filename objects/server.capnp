@@ -5,13 +5,15 @@ using Enums = import "/enums.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
 using Objects = import "/objects.capnp";
 
-# A retiring host key's signature over its successor.
+# What a host key of a domain says of another one, that it follows it or that the domain still vouches for what it signed.
 struct HostKeyEndorsement {
   domain @0 :Text;
   key @1 :Cryptography.TypedKey;
-  issued @2 :Int64;
-  endorser @3 :Cryptography.TypedKey;
-  signature @4 :Data;
+  role @2 :Enums.EndorsementRole;
+  until @3 :Int64;
+  issued @4 :Int64;
+  endorser @5 :Cryptography.TypedKey;
+  signature @6 :Data;
 }
 
 # A document of the server, such as its terms of service.
