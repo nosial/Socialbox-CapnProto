@@ -209,6 +209,8 @@ interface Bots @0xb5a0c0de00000007 {
   botsRevokeKey @6 BotsMethods.BotsRevokeKeyParameters -> BotsMethods.BotsRevokeKeyResults;
   botsDelete @7 BotsMethods.BotsDeleteParameters -> BotsMethods.BotsDeleteResults;
   botsPress @8 BotsMethods.BotsPressParameters -> BotsMethods.BotsPressResults;
+  botsSetRequirements @9 BotsMethods.BotsSetRequirementsParameters -> BotsMethods.BotsSetRequirementsResults;
+  botsPutPicture @10 BotsMethods.BotsPutPictureParameters -> BotsMethods.BotsPutPictureResults;
 }
 
 interface Reports @0xb5a0c0de00000008 {
