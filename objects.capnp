@@ -13,11 +13,12 @@ using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
 
-# An identity of another network a message speaks for.
+# An identity of another network a message speaks for. Its address is that network's own name for it, never a Socialbox address.
 struct Alias {
   address @0 :Text;
   name @1 :Text;
   network @2 :Text;
+  picture @3 :Picture;
 }
 
 # What a challenge asks the user to enter.
