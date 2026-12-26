@@ -51,6 +51,8 @@ enum EventType {
   boardChanged @6;
   botsPress @7;
   settingsErase @8;
+  profileChanged @9;
+  settingsChanged @10;
 }
 
 # A profile information field.
