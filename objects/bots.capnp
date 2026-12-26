@@ -3,6 +3,7 @@
 using Enums = import "/enums/bots.capnp";
 using Accounts = import "/objects/accounts.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+using Spaces = import "/enums/spaces.capnp";
 
 # A command a bot answers.
 struct BotCommand {
@@ -24,6 +25,7 @@ struct BotInfo {
   commands @3 :List(BotCommand);
   keys @4 :List(Cryptography.TypedKey);
   created @5 :Int64;
+  requirements @6 :BotRequirements;
 }
 
 # A key a bot's program signs in with.
@@ -41,4 +43,11 @@ struct BotProfile {
   features @0 :List(Enums.BotFeature);
   commands @1 :List(BotCommand);
   custody @2 :Text;
+  requirements @3 :BotRequirements;
+}
+
+# What a bot asks for, the permissions in a space and the scopes of a trust grant. It gives the bot nothing.
+struct BotRequirements {
+  permissions @0 :List(Spaces.SpacePermission);
+  scopes @1 :List(Text);
 }
