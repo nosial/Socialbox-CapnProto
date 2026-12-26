@@ -54,7 +54,6 @@ enum AliasRole {
   from @1;
   to @2;
   cc @3;
-  participant @4;
 }
 
 # How much a message matters, in its sender's word.
