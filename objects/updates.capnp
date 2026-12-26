@@ -3,6 +3,7 @@
 using Objects = import "/objects.capnp";
 using Boards = import "/objects/boards.capnp";
 using Chats = import "/objects/chats.capnp";
+using Contacts = import "/objects/contacts.capnp";
 using Inbox = import "/objects/inbox.capnp";
 using Spaces = import "/objects/spaces.capnp";
 using Sync = import "/objects/sync.capnp";
@@ -19,6 +20,7 @@ struct UpdateCursor {
   after @1 :Int64;
   hasAfter @2 :Bool;
   proof @3 :Spaces.SpaceProof;
+  pass @4 :Contacts.ReachPass;
 }
 
 # What changed in one update stream after a position. Every stream has one item type, so the items are one member
