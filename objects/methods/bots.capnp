@@ -5,6 +5,7 @@ using Error = Core.Error;
 using BotEnums = import "/enums/bots.capnp";
 using Bots = import "/objects/bots.capnp";
 using Cryptography = import "/objects/cryptography.capnp";
+using Objects = import "/objects.capnp";
 
 struct BotsCreateParameters {
   username @0 :Text;
@@ -94,5 +95,24 @@ struct BotsUpdateParameters {
 
 struct BotsUpdateResults {
   result @0 :Bots.BotInfo;
+  error @1 :Error;
+}
+
+struct BotsSetRequirementsParameters {
+  bot @0 :Text;
+  requirements @1 :Bots.BotRequirements;
+}
+
+struct BotsSetRequirementsResults {
+  result @0 :Bots.BotProfile;
+  error @1 :Error;
+}
+
+struct BotsPutPictureParameters {
+  image @0 :Data;
+}
+
+struct BotsPutPictureResults {
+  result @0 :Objects.Picture;
   error @1 :Error;
 }
