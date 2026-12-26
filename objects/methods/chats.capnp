@@ -209,7 +209,7 @@ struct ChatsListRequestsResults {
 struct ChatsOpenDirectParameters {
   chatUuid @0 :Core.Uuid;
   peer @1 :Text;
-  alias @2 :Text;
+  aliasKey @2 :Text;
   grant @3 :Contacts.TrustGrant;
   accept @4 :Bool;
   hasAccept @5 :Bool;
